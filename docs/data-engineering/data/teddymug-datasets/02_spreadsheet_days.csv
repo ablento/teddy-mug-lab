@@ -1,0 +1,26 @@
+date,customer_name,customer_email,customer_city,item,price,qty
+2026-09-01,Ava Thompson,ava.thompson@example.net,St. Louis,Blueberry Muffin,3.10,1
+2026-09-01,Liam Carter,liam.carter@example.net,St. Charles,Americano,3.25,1
+2026-09-02,Mia Patel,mia.patel@example.com,St. Louis,Cappuccino,4.25,1
+2026-09-02,Noah Kim,noah.kim@example.net,Kirkwood,Croissant,3.50,2
+2026-09-03,Lucas Rivera,lucas.rivera@example.com,St. Charles,Latte,4.50,1
+2026-09-03,Zoe Bennett,zoe.bennett@example.com,Kirkwood,Blueberry Muffin,3.10,1
+2026-09-04,Ava Thompson,ava.thompson@example.net,St. Louis,Americano,3.25,1
+2026-09-04,Liam Carter,liam.carter@example.net,St. Charles,Latte,45.00,1
+2026-09-05,Mia Patel,mia.patel@example.com,St. Louis,Latte,4.50,1
+2026-09-05,Noah Kim,noah.kim@example.net,Kirkwood,Cold Brew,3.75,1
+2026-09-06,Lucas Rivera,lucas.rivera@example.com,St. Charles,Espresso,3.00,1
+2026-09-06,Zoe Bennett,zoe.bennett@example.com,Kirkwood,Green Tea,2.75,1
+2026-09-07,Ava Thompson,ava.thompson@example.net,st louis,Cappuccino,4.25,1
+2026-09-07,Liam Carter,liam.carter@example.net,St. Charles,Cold Brew,3.75,1
+2026-09-08,Mia Patel,mia.patel@example.com,St. Louis,Latte,4.50,1
+2026-09-08,Noah Kim,noah.kim@example.net,Kirkwood,Americano,3.25,1
+2026-09-09,Lucas Rivera,lucas.rivera@example.com,St. Charles,Mocha,4.75,2
+2026-09-09,Zoe Bennett,zoe.bennett@example.com,Kirkwood,Espresso,3.00,1
+2026-09-10,AVA THOMPSON,ava.thompson@example.net,St. Louis,Chai Latte,4.00,2
+2026-09-10,Liam Carter,liam.carter@example.net,St. Charles,Cold Brew,3.75,2
+2026-09-11,Mia Patel,mia.patel@example.com,St. Louis,Espresso,3.00,2
+2026-09-11,Noah Kim,noah.kim@example.net,Kirkwood,Espresso,3.00,1
+2026-09-12,Lucas Rivera,lucas.rivera@example.com,St. Charles,Espresso,3.00,1
+2026-09-12,Zoe Bennett,zoe.bennett@example.com,Kirkwood,Blueberry Muffin,3.10,1
+2026-09-13,Ava Thompson,ava.thompson@example.net,St. Louis,Latte,4.50,1

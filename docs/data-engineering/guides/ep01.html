@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Data? · Data Engineering from Zero</title>
+<meta name="description" content="What is data, really? One coffee order turns into five facts. Learn the kinds of data (text, numbers, dates, yes/no), structured vs unstructured data, what NULL means (and why it isn&#x27;t zero), all with real numbers from Teddy Mug, Daisy&#x27;s coffee shop. Episode 1 of Data Engineering from Zero.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">☕ Teddy Mug <span>Lab</span></a>
+  <nav><a href="../index.html">Guides</a><a href="../playground.html">Playground</a><a href="../data/teddymug-datasets.zip">Download data</a></nav>
+</header>
+<main class="narrow">
+<p class="crumbs"><a href="../index.html">Guides</a> › Episode 1</p>
+<div class="guide-hero"><img src="../assets/subo.png" alt="Subo, the guide"><div><span class="badge">EPISODE 1 · WHAT IS DATA</span><h1>What Is Data?</h1></div></div>
+<p class="lead">☕ <i>Every time someone pays at Daisy&#x27;s coffee shop, something quietly gets saved. But what is it, really?</i></p>
+<div class="card learn"><b>You'll learn:</b> what data really is, the main kinds of data, what NULL means, and why a coffee shop runs on it.</div>
+<h2>The ideas, step by step</h2><div class="card">
+<div class="idea"><span class="dot">1</span><div><p class="cap">Data = saved facts</p><p>Data is facts we write down so we can use them later. A name, a price, a date, a place.</p>
+</div></div>
+<div class="idea"><span class="dot">2</span><div><p class="cap">Order #1</p><p>Here&#x27;s Teddy Mug&#x27;s very first order, on October first. Customer four bought two of product ten at store one.</p>
+<div class="scroll"><table><thead><tr><th>order_id</th><th>customer_id</th><th>product_id</th><th>store_id</th><th>quantity</th><th>order_date</th></tr></thead><tbody><tr><td class="">1</td><td class="">4</td><td class="">10</td><td class="">1</td><td class="">2</td><td class="">2026-10-01</td></tr></tbody></table></div>
+</div></div>
+<div class="idea"><span class="dot">3</span><div><p class="cap">One sale = five facts</p><p>Count the facts: who, what, where, how many, and when. One sale, five facts. That&#x27;s data.</p>
+</div></div>
+<div class="idea"><span class="dot">4</span><div><p class="cap">333 orders</p><p>Two months later, Teddy Mug has three hundred thirty-three orders, from thirty-seven customers, across two shops.</p>
+</div></div>
+<div class="idea"><span class="dot">5</span><div><p class="cap">Kinds of data</p><p>Not all facts are the same kind. Text, like names and cities. Numbers, like price and quantity. Dates. And yes or no.</p>
+</div></div>
+<div class="idea"><span class="dot">6</span><div><p class="cap">Numbers add up</p><p>The kind matters. You can add up numbers: Teddy Mug sold four hundred eighty-four items in total. You can&#x27;t add up city names.</p>
+<div class="example"><div class="bar"><b>Try it</b><a class="try" href="../playground.html#sql=SELECT+SUM%28quantity%29%0AFROM+orders%3B&amp;run=1">▶ Run in playground</a></div><pre class="sql"><span class="k">SELECT</span> <span class="k">SUM</span>(quantity)
+<span class="k">FROM</span> orders;</pre>
+<div class="scroll"><table><thead><tr><th>sum</th></tr></thead><tbody><tr><td class="">484</td></tr></tbody></table></div>
+</div>
+</div></div>
+<div class="idea"><span class="dot">7</span><div><p class="cap">Dates tell a story</p><p>Dates let you ask about time. October had a hundred sixty orders. November had a hundred seventy-three. The shop is growing.</p>
+<div class="scroll"><table><thead><tr><th>month</th><th>orders</th><th>items</th></tr></thead><tbody><tr><td class="">2026-10</td><td class="">160</td><td class="">225</td></tr><tr><td class="">2026-11</td><td class="">173</td><td class="">259</td></tr></tbody></table></div>
+</div></div>
+<div class="idea"><span class="dot">8</span><div><p class="cap">Missing = NULL</p><p>And sometimes a fact is simply missing. Five customers never gave an email. Databases call that NULL.</p>
+<div class="scroll"><table><thead><tr><th>id</th><th>name</th><th>email</th></tr></thead><tbody><tr><td class="">4</td><td class="">Noah Kim</td><td class="">noah.kim@example.net</td></tr><tr><td class="">5</td><td class="">Emma Brooks</td><td class="null">NULL</td></tr><tr><td class="">6</td><td class="">Lucas Rivera</td><td class="">lucas.rivera@example.com</td></tr></tbody></table></div>
+</div></div>
+<div class="idea"><span class="dot">9</span><div><p class="cap">Structured vs unstructured</p><p>Data also comes in two shapes. Structured data fits neat rows and columns, like orders. Unstructured data doesn&#x27;t, like photos or reviews.</p>
+</div></div>
+<div class="idea"><span class="dot">10</span><div><p class="cap">Data answers questions</p><p>Why care? Because data answers questions. Teddy Mug&#x27;s best seller is the latte: a hundred thirteen cups, over five hundred dollars.</p>
+<div class="scroll"><table><thead><tr><th>product</th><th>cups</th><th>revenue</th></tr></thead><tbody><tr><td class="">Latte</td><td class="">113</td><td class="">508.50</td></tr><tr><td class="">Cappuccino</td><td class="">59</td><td class="">250.75</td></tr><tr><td class="">Cold Brew</td><td class="">58</td><td class="">217.50</td></tr></tbody></table></div>
+</div></div>
+<div class="idea"><span class="dot">11</span><div><p class="cap">Raw → organized → answers</p><p>Raw data is like coffee beans. Store it well, organize it, ask good questions, and you get answers you can use.</p>
+</div></div>
+</div>
+<div class="callout mistake"><h3>⚠️ Common mistake: NULL ≠ 0</h3><p>Common mistake: thinking NULL means zero. Zero means we know it&#x27;s nothing. NULL means we don&#x27;t know at all.</p></div>
+<h2>Quick check</h2>
+<div class="callout check"><p><b>Quick check! A customer&#x27;s birthday was never asked. What should the database store?</b></p><ol class="options"><li>A. Zero</li><li>B. NULL</li><li>C. An empty date like 0000-00-00</li></ol><details><summary>Show the answer</summary><p><b>B.</b> NULL. We simply don&#x27;t know it, and NULL is exactly how a database says: unknown.</p></details></div>
+<h2>Remember</h2><ul class="recap"><li>Data is facts we save to use later. One sale is five facts.</li><li>It comes as text, numbers, dates, and yes or no. Missing facts are NULL, not zero.</li><li>Organized data answers real questions, like the best-selling drink.</li></ul>
+<nav class="pager"><a href="ep00.html">‹ Why Do We Even Need Databases?</a><a href="ep02.html">Tables, Rows and Columns ›</a></nav></main>
+<footer class="foot">Data Engineering from Zero · free practice guides · all data is made up (emails use example.com)</footer>
+</body>
+</html>

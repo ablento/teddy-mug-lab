@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spreadsheets vs Databases · Data Engineering from Zero</title>
+<meta name="description" content="Spreadsheet or database? When a spreadsheet is fine, the 4 signs you&#x27;ve outgrown it (repeated data, no rules, many editors, size), and how a database does it differently, shown with Daisy&#x27;s real coffee-shop sheet. Episode 3 of Data Engineering from Zero.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">☕ Teddy Mug <span>Lab</span></a>
+  <nav><a href="../index.html">Guides</a><a href="../playground.html">Playground</a><a href="../data/teddymug-datasets.zip">Download data</a></nav>
+</header>
+<main class="narrow">
+<p class="crumbs"><a href="../index.html">Guides</a> › Episode 3</p>
+<div class="guide-hero"><img src="../assets/subo.png" alt="Subo, the guide"><div><span class="badge">EPISODE 3 · SPREADSHEET VS DB</span><h1>Spreadsheets vs Databases</h1></div></div>
+<p class="lead">☕ <i>Daisy has a question. Spreadsheets have rows and columns too. So why does she need a database at all?</i></p>
+<div class="card learn"><b>You'll learn:</b> when a spreadsheet is perfectly fine, the four signs you&#x27;ve outgrown it, and what a database does differently.</div>
+<h2>The ideas, step by step</h2><div class="card">
+<div class="idea"><span class="dot">1</span><div><p class="cap">Spreadsheets are great for…</p><p>First, credit where it&#x27;s due. For a small list, a quick budget, or a one-time chart, a spreadsheet is great. Fast to start, easy to see.</p>
+</div></div>
+<div class="idea"><span class="dot">2</span><div><p class="cap">Daisy&#x27;s sheet</p><p>Here&#x27;s Daisy&#x27;s real sheet from September. Twenty-five rows. Every sale copies the customer&#x27;s name, email, and city again.</p>
+<div class="scroll"><table><thead><tr><th>date</th><th>customer_name</th><th>customer_city</th><th>item</th><th>price</th></tr></thead><tbody><tr><td class="">2026-09-01</td><td class="">Ava Thompson</td><td class="">St. Louis</td><td class="">Blueberry Muffin</td><td class="">3.10</td></tr><tr><td class="">2026-09-04</td><td class="">Ava Thompson</td><td class="">St. Louis</td><td class="">Americano</td><td class="">3.25</td></tr><tr><td class="">2026-09-10</td><td class="">AVA THOMPSON</td><td class="">St. Louis</td><td class="">Chai Latte</td><td class="">4.00</td></tr></tbody></table></div>
+</div></div>
+<div class="idea"><span class="dot">3</span><div><p class="cap">Sign 1: copies drift</p><p>Sign one: repeated data. Ava&#x27;s details are typed again on every visit, and once someone typed her name in capitals. Now is that one Ava, or two?</p>
+</div></div>
+<div class="idea"><span class="dot">4</span><div><p class="cap">Sign 2: no rules</p><p>Sign two: no rules. A latte typed as forty-five dollars just sits there. In a database, the price column can refuse it.</p>
+</div></div>
+<div class="idea"><span class="dot">5</span><div><p class="cap">Sign 3: many editors</p><p>Sign three: many people. Two people editing one file means somebody&#x27;s changes get lost. Databases handle many users at once.</p>
+</div></div>
+<div class="idea"><span class="dot">6</span><div><p class="cap">Sign 4: size + questions</p><p>Sign four: size and questions. At thousands of rows, sheets get slow, and every question becomes a new filter, a new copy, a new mess.</p>
+</div></div>
+<div class="idea"><span class="dot">7</span><div><p class="cap">Split, then link</p><p>A database splits things up. Customers once, products once, and orders that point to both with ids.</p>
+</div></div>
+<div class="idea"><span class="dot">8</span><div><p class="cap">Ask, don&#x27;t scroll</p><p>And instead of scrolling, you ask. How many customers come from each city? One query, instant answer.</p>
+<div class="example"><div class="bar"><b>Try it</b><a class="try" href="../playground.html#sql=SELECT+city%2C+COUNT%28%2A%29%0AFROM+customers%0AGROUP+BY+city%3B&amp;run=1">▶ Run in playground</a></div><pre class="sql"><span class="k">SELECT</span> city, <span class="k">COUNT</span>(*)
+<span class="k">FROM</span> customers
+<span class="k">GROUP BY</span> city;</pre>
+<div class="scroll"><table><thead><tr><th>city</th><th>count</th></tr></thead><tbody><tr><td class="">St. Louis</td><td class="">10</td></tr><tr><td class="">St. Charles</td><td class="">10</td></tr><tr><td class="">Kirkwood</td><td class="">9</td></tr><tr><td class="">Florissant</td><td class="">6</td></tr><tr><td class="">Chesterfield</td><td class="">5</td></tr></tbody></table></div>
+</div>
+</div></div>
+<div class="idea"><span class="dot">9</span><div><p class="cap">Look vs store + ask</p><p>Here&#x27;s the side by side. Spreadsheet: you look at data. Database: you store data safely, and ask it questions.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Spreadsheet</th><th>Database</th></tr></thead><tbody><tr><td class="">Rules</td><td class="">none</td><td class="">types + checks</td></tr><tr><td class="">Users</td><td class="">one at a time</td><td class="">many at once</td></tr><tr><td class="">Size</td><td class="">slows down</td><td class="">millions of rows</td></tr><tr><td class="">Questions</td><td class="">scroll + filter</td><td class="">SQL</td></tr></tbody></table></div>
+</div></div>
+<div class="idea"><span class="dot">10</span><div><p class="cap">Better together</p><p>In real companies, they work together. Data lives in the database, and people pull small answers into spreadsheets for charts.</p>
+</div></div>
+</div>
+<div class="callout mistake"><h3>⚠️ Common mistake: Sheet ≠ safe storage</h3><p>Common mistake: using a spreadsheet as the only copy of important data. If it matters, it belongs in a database with backups.</p></div>
+<h2>Quick check</h2>
+<div class="callout check"><p><b>Quick check! Three cashiers record sales at the same time, all day. Spreadsheet or database?</b></p><ol class="options"><li>A. Spreadsheet</li><li>B. Database</li><li>C. Either is fine</li></ol><details><summary>Show the answer</summary><p><b>B.</b> Database. Many people writing at once, every day, needs rules, safety, and no lost edits.</p></details></div>
+<h2>Your turn: practice challenges</h2><p class="muted">Each one opens in the playground with a <b>Check my answer</b> button. Real Postgres runs in your browser.</p>
+<div class="card challenge"><span class="n">1</span><p>How many customers live in each city? Show city and the count.</p><a class="try" href="../playground.html#c=ep03-1">Start ›</a></div>
+<h2>Remember</h2><ul class="recap"><li>Spreadsheets are great for small, personal, one-off work.</li><li>Repeated data, no rules, many editors, or big size? You&#x27;ve outgrown it.</li><li>Databases store once, enforce rules, and answer questions with SQL.</li></ul>
+<nav class="pager"><a href="ep02.html">‹ Tables, Rows and Columns</a><a href="ep04.html">What Is SQL? ›</a></nav></main>
+<footer class="foot">Data Engineering from Zero · free practice guides · all data is made up (emails use example.com)</footer>
+</body>
+</html>

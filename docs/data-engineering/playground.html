@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Playground · Teddy Mug Lab</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">☕ Teddy Mug <span>Lab</span></a>
+  <nav><a href="index.html">Guides</a><a href="playground.html" aria-current="page">Playground</a><a href="data/teddymug-datasets.zip">Download data</a></nav>
+</header>
+
+<main class="play">
+  <section class="task card" id="taskCard">
+    <div class="row">
+      <label for="challenge">Challenge</label>
+      <select id="challenge"><option value="">Free play (no challenge)</option></select>
+    </div>
+    <p id="taskText" class="task-text">Write any SQL you like against Daisy's coffee-shop database. Try <code>SELECT * FROM products;</code></p>
+    <p id="hintText" class="hint" hidden></p>
+  </section>
+
+  <section class="editor card">
+    <textarea id="sql" spellcheck="false" aria-label="SQL editor">SELECT name, price
+FROM products
+ORDER BY price DESC;</textarea>
+    <div class="buttons">
+      <button id="run" class="primary" disabled>▶ Run <kbd>Ctrl/⌘ + Enter</kbd></button>
+      <button id="check" disabled hidden>✅ Check my answer</button>
+      <button id="hint" hidden>💡 Hint</button>
+      <button id="solution" hidden>👀 Solution</button>
+      <button id="reset" title="Reload the original data (after INSERT/UPDATE/DELETE)">↺ Reset data</button>
+    </div>
+    <p id="status" class="status">Loading Postgres in your browser…</p>
+  </section>
+
+  <section class="result card">
+    <div id="verdict" class="verdict" hidden></div>
+    <div id="out" class="out"><p class="muted">Results appear here.</p></div>
+  </section>
+
+  <aside class="schema card">
+    <h2>Tables</h2>
+    <div id="schema" class="muted">Loading…</div>
+  </aside>
+</main>
+
+<footer class="foot">Real PostgreSQL (PGlite) running entirely in your browser. Nothing is sent anywhere, and you can't break anything: press <b>Reset data</b> any time.</footer>
+
+<script type="module">
+import { PGlite } from "./vendor/pglite/index.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let db, seed, challenges = {}, current = null;
+
+async function freshDb() {
+  const d = new PGlite();
+  await d.exec(seed);  // the Teddy Mug database + delivery_raw (Module 6's messy file, all text)
+  return d;
+}
+
+function fmt(v) {
+  if (v === null || v === undefined) return "NULL";
+  if (v instanceof Date) return v.toISOString().slice(0, 10);
+  return String(v);
+}
+
+function table(res) {
+  if (!res.fields || !res.fields.length) return `<p class="ok">✔ Done. ${res.affectedRows ?? 0} row(s) affected.</p>`;
+  const head = res.fields.map((f) => `<th>${esc(f.name)}</th>`).join("");
+  const body = res.rows.slice(0, 500).map((r) => `<tr>${r.map((v) => `<td class="${v === null ? "null" : ""}">${esc(fmt(v))}</td>`).join("")}</tr>`).join("");
+  const more = res.rows.length > 500 ? `<p class="muted">Showing 500 of ${res.rows.length} rows.</p>` : "";
+  return `<p class="muted">${res.rows.length} row(s)</p><div class="scroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${more}`;
+}
+
+async function run() {
+  $("verdict").hidden = true;
+  const sql = $("sql").value;
+  try {
+    const results = await db.exec(sql, { rowMode: "array" });
+    const shown = [...results].reverse().find((r) => r.fields && r.fields.length) || results[results.length - 1];
+    $("out").innerHTML = shown ? table(shown) : `<p class="ok">✔ Done.</p>`;
+    $("status").textContent = "Ran " + results.length + " statement(s).";
+    loadSchema();
+    return shown;
+  } catch (e) {
+    $("out").innerHTML = `<p class="err">⚠️ ${esc(e.message)}</p>`;
+    $("status").textContent = "Error – read the message, fix, and run again.";
+    return null;
+  }
+}
+
+function norm(res, ordered) {
+  if (!res || !res.rows) return null;
+  let rows = res.rows.map((r) => r.map((v) => {
+    const s = fmt(v);
+    return /^-?\d+(\.\d+)?$/.test(s) ? String(Number(s)) : s;
+  }).join("␟"));
+  if (!ordered) rows = rows.sort();
+  return rows.join("\n");
+}
+
+async function check() {
+  if (!current) return;
+  const mine = await run();
+  const ref = await freshDb();
+  const results = await ref.exec(current.solution, { rowMode: "array" });
+  const want = [...results].reverse().find((r) => r.fields && r.fields.length);
+  const ok = mine && norm(mine, current.ordered) === norm(want, current.ordered);
+  $("verdict").hidden = false;
+  $("verdict").className = "verdict " + (ok ? "good" : "bad");
+  $("verdict").innerHTML = ok ? "🎉 Correct! Nice work." : `Not quite yet. Expected ${want.rows.length} row(s)${current.ordered ? " in a specific order" : ""}. Check your filter and columns, or try the hint.`;
+  if (ok) try { localStorage.setItem("done:" + current.id, "1"); } catch {}
+  fillPicker(current.id);
+}
+
+async function loadSchema() {
+  const r = await db.query(`SELECT table_name, string_agg(column_name || ' <i>' || CASE data_type WHEN 'character varying' THEN 'text' WHEN 'numeric' THEN 'number' ELSE data_type END || '</i>', '<br>' ORDER BY ordinal_position) cols
+    FROM information_schema.columns WHERE table_schema = 'public' GROUP BY table_name ORDER BY table_name`);
+  $("schema").innerHTML = r.rows.map((x) => `<p><b>${esc(x.table_name)}</b><br><span>${x.cols}</span></p>`).join("") || "No tables.";
+}
+
+function fillPicker(selected) {
+  const sel = $("challenge");
+  sel.innerHTML = `<option value="">Free play (no challenge)</option>`;
+  for (const [ep, list] of Object.entries(challenges)) {
+    const g = document.createElement("optgroup");
+    g.label = list.title;
+    list.items.forEach((c, i) => {
+      const id = `${ep}-${i + 1}`;
+      let done = false;
+      try { done = localStorage.getItem("done:" + id) === "1"; } catch {}
+      const o = new Option(`${done ? "✅ " : ""}${list.short} · ${i + 1}. ${c.task.slice(0, 60)}${c.task.length > 60 ? "…" : ""}`, id);
+      g.appendChild(o);
+    });
+    sel.appendChild(g);
+  }
+  if (selected) sel.value = selected;
+}
+
+function pick(id) {
+  const [ep, n] = id ? [id.slice(0, id.lastIndexOf("-")), +id.slice(id.lastIndexOf("-") + 1)] : [null, 0];
+  current = ep && challenges[ep] ? { ...challenges[ep].items[n - 1], id } : null;
+  $("hintText").hidden = true;
+  $("verdict").hidden = true;
+  for (const b of ["check", "hint", "solution"]) $(b).hidden = !current;
+  $("taskText").innerHTML = current ? `<b>${esc(challenges[ep].title)}</b><br>${esc(current.task)}` : "Write any SQL you like against Daisy's coffee-shop database.";
+  if (current) $("sql").value = current.starter || "-- Your query here\n";
+  if (current?.reset) resetDb();
+}
+
+async function resetDb() {
+  $("status").textContent = "Resetting data…";
+  db = await freshDb();
+  $("status").textContent = "Fresh data loaded.";
+  loadSchema();
+}
+
+$("run").onclick = run;
+$("check").onclick = check;
+$("reset").onclick = resetDb;
+$("hint").onclick = () => { $("hintText").hidden = false; $("hintText").textContent = "💡 " + (current?.hint || "No hint for this one."); };
+$("solution").onclick = () => { if (current) $("sql").value = current.solution; };
+$("challenge").onchange = (e) => { pick(e.target.value); history.replaceState(null, "", e.target.value ? "#c=" + e.target.value : "#"); };
+$("sql").addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); }
+  if (e.key === "Tab") { e.preventDefault(); const t = e.target, s = t.selectionStart; t.setRangeText("  ", s, t.selectionEnd, "end"); }
+});
+
+(async () => {
+  try {
+    [seed, challenges] = await Promise.all([
+      Promise.all(["data/teddymug.sql", "data/delivery_raw.sql"].map((u) => fetch(u).then((r) => r.text()))).then((t) => t.join("\n")),
+      fetch("data/challenges.json").then((r) => r.json()),
+    ]);
+    db = await freshDb();
+    fillPicker();
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (h.get("c")) { pick(h.get("c")); fillPicker(h.get("c")); }
+    else if (h.get("sql")) $("sql").value = h.get("sql");
+    $("run").disabled = false; $("check").disabled = false;
+    $("status").textContent = "Ready. Postgres is running in your browser.";
+    loadSchema();
+    if (h.get("sql") || h.get("run")) run();
+  } catch (e) {
+    $("status").textContent = "Couldn't start the database: " + e.message;
+  }
+})();
+</script>
+</body>
+</html>

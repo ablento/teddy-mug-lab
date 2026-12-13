@@ -1,0 +1,65 @@
+order_ref,ordered_at,customer,email,item,price,qty
+DA-1001,2026-11-29T21:00:00Z,Sean O'Brien,sean.obrien@example.net,Cafe Mocha,$4.75,2
+DA-1002,11/22/2026 10:58 AM,Kate Miller,kate.miller@example.com,CROISSANT,3.5,1
+DA-1003,21-Nov-2026 08:08 CST,Hana Sato,,CROISSANT,3.5,1
+DA-1004,2026-11-25T19:50:00Z,Kate Miller,kate.miller@example.com,Croissant,3.5,1
+DA-1005,11/28/2026 10:38 AM,Sean O'Brien,sean.obrien@example.net,Cold  Brew,$3.75,2
+DA-1005,11/28/2026 10:38 AM,Sean O'Brien,sean.obrien@example.net,Cold  Brew,$3.75,2
+DA-1006,24-Nov-2026 07:13 CST,Omar Haddad,omar@example.com,Chai latte,4,2
+DA-1007,2026-11-24T19:41:00Z,Hana Sato,,Chai Latte,4,1
+DA-1008,11/23/2026 8:31 AM,Ravi Kumar,,CROISSANT,3.5,2
+DA-1009,25-Nov-2026 12:08 CST,Priya Nair,priya.nair@example.com,Latte ,$4.50,1
+DA-1010,2026-11-21T20:01:00Z,Jose Ramirez,jose.ramirez@example.org,Cold  Brew,3.75,
+DA-1011,11/23/2026 11:02 AM,Priya Nair,priya.nair@example.com,Latte ,4.5,1
+DA-1012,28-Nov-2026 17:49 CST,Omar Haddad,omar@example.com,chai latte,4,1
+DA-1013,2026-11-28T23:34:00Z,Sean O'Brien,sean.obrien@example.net,Croissant,$3.50,2
+DA-1014,11/21/2026 11:32 AM,Sean O'Brien,sean.obrien@example.net,Cold Brew,3.75,1
+DA-1015,29-Nov-2026 13:40 CST,Kate Miller,kate.miller@example.com,Chai latte,4,2
+DA-1016,2026-11-23T19:03:00Z,Omar Haddad,omar@example.com,Latte,4.5,1
+DA-1017,11/29/2026 2:38 PM,Sean O'Brien,sean.obrien@example.net,croissant ,$3.50,1
+DA-1017,11/29/2026 2:38 PM,Sean O'Brien,sean.obrien@example.net,croissant ,$3.50,1
+DA-1018,22-Nov-2026 07:44 CST,Sean O'Brien,sean.obrien@example.net,Cafe Mocha,4.75,1
+DA-1019,2026-11-28T21:50:00Z,Kate Miller,kate.miller@example.com,croissant ,3.5,2
+DA-1020,11/24/2026 9:46 AM,Kate Miller,kate.miller@example.com,Mocha,4.75,1
+DA-1021,28-Nov-2026 11:04 CST,Ravi Kumar,,Cold  Brew,$3.75,1
+DA-1022,2026-11-27T20:32:00Z,Sean O'Brien,sean.obrien@example.net,Chai Latte,4,1
+DA-1023,11/22/2026 12:16 PM,Jose Ramirez,jose.ramirez@example.org,CROISSANT,3.5,1
+DA-1024,20-Nov-2026 15:02 CST,Hana Sato,,latte,4.5,1
+DA-1025,2026-11-26T18:58:00Z,Elena Rossi,elena@example.org,latte,$4.50,1
+DA-1026,11/25/2026 10:15 AM,Ravi Kumar,, LATTE,4.5,1
+DA-1027,25-Nov-2026 16:07 CST,Sean O'Brien,sean.obrien@example.net,Cold  Brew,3.75,2
+DA-1028,2026-11-28T16:02:00Z,Jose Ramirez,jose.ramirez@example.org,Latte,4.5,1
+DA-1029,11/25/2026 11:05 AM,Omar Haddad,omar@example.com,croissant ,$3.50,2
+DA-1029,11/25/2026 11:05 AM,Omar Haddad,omar@example.com,croissant ,$3.50,2
+DA-1030,24-Nov-2026 10:36 CST,Kate Miller,kate.miller@example.com,latte,4.5,1
+DA-1031,2026-11-27T22:49:00Z,Kate Miller,kate.miller@example.com,CROISSANT,3.5,1
+DA-1032,11/20/2026 9:59 AM,Hana Sato,,chai latte,4,
+DA-1033,25-Nov-2026 15:40 CST,Hana Sato,,Latte,$4.50,2
+DA-1034,2026-11-26T23:54:00Z,Priya Nair,priya.nair@example.com,Cold  Brew,3.75,2
+DA-1035,11/28/2026 10:15 AM,Sean O'Brien,sean.obrien@example.net,cold brew,3.75,1
+DA-1036,21-Nov-2026 11:02 CST,Jose Ramirez,jose.ramirez@example.org,Latte ,4.5,1
+DA-1037,2026-11-29T14:06:00Z,Elena Rossi,elena@example.org,Cold Brew,$3.75,2
+DA-1038,11/29/2026 4:03 PM,Sean O'Brien,sean.obrien@example.net,CROISSANT,3.5,1
+DA-1039,24-Nov-2026 11:54 CST,Hana Sato,,MOCHA,4.75,1
+DA-1040,2026-11-24T20:14:00Z,Kate Miller,kate.miller@example.com,Cold Brew,3.75,1
+DA-1041,11/21/2026 9:10 AM,Sean O'Brien,sean.obrien@example.net,MOCHA,$4.75,1
+DA-1042,28-Nov-2026 08:22 CST,Ravi Kumar,,cold brew,3.75,1
+DA-1043,2026-11-21T17:05:00Z,Elena Rossi,elena@example.org,Cold  Brew,3.75,1
+DA-1044,11/25/2026 10:09 AM,Priya Nair,priya.nair@example.com,Cold  Brew,3.75,1
+DA-1045,28-Nov-2026 13:03 CST,Kate Miller,kate.miller@example.com,café mocha,$4.75,2
+DA-1046,2026-11-26T13:54:00Z,Jose Ramirez,jose.ramirez@example.org,Cold  Brew,3.75,1
+DA-1047,11/27/2026 8:06 AM,Hana Sato,,Chai Latte,4,1
+DA-1048,22-Nov-2026 10:12 CST,Priya Nair,priya.nair@example.com,Latte ,4.5,
+DA-1049,2026-11-29T22:16:00Z,Sean O'Brien,sean.obrien@example.net,Cold Brew,$3.75,1
+DA-1050,11/27/2026 5:51 PM,Hana Sato,,Latte,4.5,1
+DA-1050,11/27/2026 5:51 PM,Hana Sato,,Latte,4.5,1
+DA-1051,27-Nov-2026 07:03 CST,Sean O'Brien,sean.obrien@example.net,Cold  Brew,3.75,1
+DA-1052,2026-11-20T20:24:00Z,Ravi Kumar,,croissant ,3.5,2
+DA-1053,11/22/2026 10:17 AM,Kate Miller,kate.miller@example.com,MOCHA,$4.75,1
+DA-1054,29-Nov-2026 16:39 CST,Priya Nair,priya.nair@example.com,café mocha,4.75,1
+DA-1055,2026-11-27T21:03:00Z,Ravi Kumar,,croissant ,3.5,1
+DA-1056,11/23/2026 1:41 PM,Jose Ramirez,jose.ramirez@example.org,Croissant,3.5,2
+DA-1057,25-Nov-2026 13:30 CST,Priya Nair,priya.nair@example.com,chai latte,$4.00,2
+DA-1058,2026-11-24T19:11:00Z,Kate Miller,kate.miller@example.com,cold brew,3.75,1
+DA-1059,11/24/2026 7:03 AM,Hana Sato,,Chai latte,4,1
+DA-1060,21-Nov-2026 09:15 CST,Hana Sato,,Cold Brew,3.75,2

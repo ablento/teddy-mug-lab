@@ -1,0 +1,73 @@
+{
+ "ep02": {
+  "title": "Episode 2: Tables, Rows and Columns",
+  "short": "Ep 2",
+  "items": [
+   {
+    "task": "Show every column of the products table.",
+    "hint": "SELECT * means every column.",
+    "solution": "SELECT * FROM products;"
+   },
+   {
+    "task": "Show only the name and price of every product.",
+    "hint": "List the columns after SELECT, separated by a comma.",
+    "solution": "SELECT name, price FROM products;"
+   }
+  ]
+ },
+ "ep03": {
+  "title": "Episode 3: Spreadsheets vs Databases",
+  "short": "Ep 3",
+  "items": [
+   {
+    "task": "How many customers live in each city? Show city and the count.",
+    "hint": "GROUP BY city, with COUNT(*). You'll learn this properly in Module 3!",
+    "solution": "SELECT city, COUNT(*) FROM customers GROUP BY city;"
+   }
+  ]
+ },
+ "ep04": {
+  "title": "Episode 4: What Is SQL?",
+  "short": "Ep 4",
+  "items": [
+   {
+    "task": "Show the name of every product.",
+    "hint": "SELECT name FROM …",
+    "solution": "SELECT name FROM products;"
+   },
+   {
+    "task": "Show the name and price of products that cost more than 4 dollars.",
+    "hint": "WHERE price > 4",
+    "solution": "SELECT name, price FROM products WHERE price > 4;"
+   },
+   {
+    "task": "Show the 3 most expensive products, most expensive first.",
+    "hint": "ORDER BY price DESC, then LIMIT 3.",
+    "solution": "SELECT name, price FROM products ORDER BY price DESC LIMIT 3;",
+    "ordered": true
+   }
+  ]
+ },
+ "ep05": {
+  "title": "Episode 5: Meet the Teddy Mug Database",
+  "short": "Ep 5",
+  "items": [
+   {
+    "task": "Show both Teddy Mug stores with every column.",
+    "hint": "SELECT * FROM stores",
+    "solution": "SELECT * FROM stores;"
+   },
+   {
+    "task": "How many orders are there in total?",
+    "hint": "COUNT(*) counts rows.",
+    "solution": "SELECT COUNT(*) FROM orders;"
+   },
+   {
+    "task": "Show the first 5 orders (lowest order_id first).",
+    "hint": "ORDER BY order_id LIMIT 5",
+    "solution": "SELECT * FROM orders ORDER BY order_id LIMIT 5;",
+    "ordered": true
+   }
+  ]
+ }
+}

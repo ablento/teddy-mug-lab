@@ -1,0 +1,41 @@
+customer_id,name,email,city,signup_date
+1,Ava Thompson,ava.thompson@example.net,St. Louis,2026-03-03
+2,Liam Carter,liam.carter@example.net,St. Charles,2026-05-25
+3,Mia Patel,mia.patel@example.com,St. Louis,2026-03-17
+4,Noah Kim,noah.kim@example.net,Kirkwood,2026-02-18
+5,Emma Brooks,,St. Louis,2026-08-09
+6,Lucas Rivera,lucas.rivera@example.com,St. Charles,2026-02-21
+7,Zoe Bennett,zoe.bennett@example.com,Kirkwood,2026-09-20
+8,Ethan Shah,ethan.shah@example.com,Kirkwood,2026-04-16
+9,Chloe Nguyen,chloe.nguyen@example.org,Chesterfield,2026-04-27
+10,Mason Reed,mason.reed@example.net,St. Louis,2026-05-27
+11,Grace Lee,grace.lee@example.com,Florissant,2026-08-09
+12,Owen Foster,,St. Charles,2026-05-27
+13,Lily Morgan,lily.morgan@example.com,St. Louis,2026-06-26
+14,Jack Wilson,jack.wilson@example.com,St. Louis,2026-07-18
+15,Aria Singh,aria.singh@example.org,Kirkwood,2026-06-30
+16,Leo Harper,leo.harper@example.org,Chesterfield,2026-01-27
+17,Ella Diaz,ella.diaz@example.net,Chesterfield,2026-03-09
+18,Ryan Cooper,ryan.cooper@example.com,Kirkwood,2026-06-04
+19,Nora Price,,Kirkwood,2026-07-09
+20,Caleb Hughes,caleb.hughes@example.com,St. Louis,2026-02-09
+21,Maya Reddy,maya.reddy@example.net,Florissant,2026-05-01
+22,Isaac Bell,isaac.bell@example.com,St. Louis,2026-05-04
+23,Ruby Turner,ruby.turner@example.org,Chesterfield,2026-05-27
+24,Aiden Ward,aiden.ward@example.net,St. Charles,2026-07-10
+25,Hazel Gray,hazel.gray@example.org,St. Charles,2026-07-05
+26,Dylan Scott,dylan.scott@example.net,St. Louis,2026-05-21
+27,Ivy Chen,,Kirkwood,2026-04-02
+28,Wyatt Hayes,wyatt.hayes@example.net,St. Charles,2026-05-10
+29,Leah Murphy,leah.murphy@example.org,Florissant,2026-07-18
+30,Eli Russell,eli.russell@example.net,Florissant,2026-04-27
+31,Sara Ahmed,sara.ahmed@example.com,St. Louis,2026-05-02
+32,Owen Park,owen.park@example.org,Florissant,2026-07-29
+33,Julia Ortiz,,St. Charles,2026-02-07
+34,Henry Ross,henry.ross@example.net,St. Charles,2026-06-15
+35,Anya Rao,anya.rao@example.net,Chesterfield,2026-09-17
+36,Felix Young,felix.young@example.net,St. Charles,2026-08-27
+37,Clara Evans,clara.evans@example.org,St. Charles,2026-03-17
+38,Marco Bianchi,marco.bianchi@example.net,Kirkwood,2026-11-26
+39,Nina Ross,nina.ross@example.net,Florissant,2026-11-27
+40,Lena Fischer,lena.fischer@example.net,Kirkwood,2026-11-28

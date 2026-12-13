@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Do We Even Need Databases? · Data Engineering from Zero</title>
+<meta name="description" content="Why do we need databases? Where information can live, the five problems with spreadsheets, how databases grew up from tapes to tables to the cloud, and the 6 main types of databases, told through Teddy Mug, Daisy&#x27;s coffee shop. Episode 0 of Data Engineering from Zero.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">☕ Teddy Mug <span>Lab</span></a>
+  <nav><a href="../index.html">Guides</a><a href="../playground.html">Playground</a><a href="../data/teddymug-datasets.zip">Download data</a></nav>
+</header>
+<main class="narrow">
+<p class="crumbs"><a href="../index.html">Guides</a> › Episode 0</p>
+<div class="guide-hero"><img src="../assets/subo.png" alt="Subo, the guide"><div><span class="badge">EPISODE 0 · START HERE</span><h1>Why Do We Even Need Databases?</h1></div></div>
+<p class="lead">☕ <i>Do you know what happened at Daisy&#x27;s coffee shop? One cup of coffee spilled… and wiped out all their data.</i></p>
+<div class="card learn"><b>You'll learn:</b> why keeping data is hard, how databases grew up, and the six main types.</div>
+<h2>The ideas, step by step</h2><div class="card">
+<div class="idea"><span class="dot">1</span><div><p class="cap">Memory</p><p>Daisy first kept everything in her head. Easy, until a busy Monday.</p>
+</div></div>
+<div class="idea"><span class="dot">2</span><div><p class="cap">Paper</p><p>So she used a notebook. Paper can&#x27;t search or add up, and one spill destroys it.</p>
+</div></div>
+<div class="idea"><span class="dot">3</span><div><p class="cap">Spreadsheet</p><p>Then a spreadsheet. Much better… until the shop got busy.</p>
+</div></div>
+<div class="idea"><span class="dot">4</span><div><p class="cap">A $45 latte?!</p><p>Look at this real page from Daisy&#x27;s sheet. Liam&#x27;s latte costs forty-five dollars. Nobody stopped that typo.</p>
+<div class="scroll"><table><thead><tr><th>date</th><th>customer</th><th>item</th><th>price</th></tr></thead><tbody><tr><td class="">2026-09-04</td><td class="">Ava Thompson</td><td class="">Americano</td><td class="">3.25</td></tr><tr><td class="">2026-09-04</td><td class="">Liam Carter</td><td class="">Latte</td><td class="">45.00</td></tr><tr><td class="">2026-09-05</td><td class="">Mia Patel</td><td class="">Latte</td><td class="">4.50</td></tr></tbody></table></div>
+</div></div>
+<div class="idea"><span class="dot">5</span><div><p class="cap">Lost → Backups</p><p>Problem one: the laptop dies, and the data dies with it. A database keeps safe copies, called backups.</p>
+</div></div>
+<div class="idea"><span class="dot">6</span><div><p class="cap">Overwrites → Safe sharing</p><p>Problem two: two people edit the same file, and one overwrites the other. A database lets many people work at once.</p>
+</div></div>
+<div class="idea"><span class="dot">7</span><div><p class="cap">Typos → Rules</p><p>Problem three: typos. A database has rules, like price must be below twenty, so that latte gets blocked.</p>
+</div></div>
+<div class="idea"><span class="dot">8</span><div><p class="cap">Slow → Fast engine</p><p>Problem four: size. A popular spreadsheet app stops at about one million rows, and gets slow long before that.</p>
+</div></div>
+<div class="idea"><span class="dot">9</span><div><p class="cap">Hours → Seconds</p><p>Problem five: questions. Scrolling takes an hour. A database answers in a second, with a language called SQL.</p>
+<div class="example"><div class="bar"><b>Try it</b><a class="try" href="../playground.html#sql=SELECT+name%0AFROM+products%0AORDER+BY+price+DESC%0ALIMIT+1%3B&amp;run=1">▶ Run in playground</a></div><pre class="sql"><span class="k">SELECT</span> name
+<span class="k">FROM</span> products
+<span class="k">ORDER BY</span> price <span class="k">DESC</span>
+<span class="k">LIMIT</span> 1;</pre>
+<div class="scroll"><table><thead><tr><th>name</th></tr></thead><tbody><tr><td class="">Mocha</td></tr></tbody></table></div>
+</div>
+</div></div>
+<div class="idea"><span class="dot">10</span><div><p class="cap">Safe · Shared · Correct · Fast · Easy</p><p>So a database is a place that keeps data safe, shared, correct, fast, and easy to ask.</p>
+</div></div>
+<div class="idea"><span class="dot">11</span><div><p class="cap">How databases grew up</p><p>Quick history. In the nineteen sixties, data sat on tapes and in tree-shaped records.</p>
+</div></div>
+<div class="idea"><span class="dot">12</span><div><p class="cap">How databases grew up</p><p>In nineteen seventy, a researcher named Edgar Codd said: put data in simple tables, and let people just ask for what they want.</p>
+</div></div>
+<div class="idea"><span class="dot">13</span><div><p class="cap">How databases grew up</p><p>That idea became SQL. More than fifty years later, it&#x27;s still the language most databases speak.</p>
+</div></div>
+<div class="idea"><span class="dot">14</span><div><p class="cap">How databases grew up</p><p>In the two thousands, giant websites brought NoSQL. Today, databases live in the cloud and even help AI.</p>
+</div></div>
+<div class="idea"><span class="dot">15</span><div><p class="cap">Relational = tables</p><p>Now the six types. Relational: tables with rows and columns. This is where we&#x27;ll start.</p>
+</div></div>
+<div class="idea"><span class="dot">16</span><div><p class="cap">Document = bundles</p><p>Document: one order with all its items, kept together in one bundle.</p>
+</div></div>
+<div class="idea"><span class="dot">17</span><div><p class="cap">Key-value = instant lookups</p><p>Key-value: super fast lookups, like what&#x27;s in your cart right now.</p>
+</div></div>
+<div class="idea"><span class="dot">18</span><div><p class="cap">Graph = connections</p><p>Graph: who&#x27;s connected to whom, like people who love mochas also love croissants.</p>
+</div></div>
+<div class="idea"><span class="dot">19</span><div><p class="cap">Analytics = big reports</p><p>Analytics warehouses: huge reports, like a whole year of sales in seconds.</p>
+</div></div>
+<div class="idea"><span class="dot">20</span><div><p class="cap">Vector = search by meaning</p><p>And vector databases: search by meaning, like find me something chocolatey.</p>
+</div></div>
+</div>
+<h2>Remember</h2><ul class="recap"><li>Data needs a home that&#x27;s safe, shared, correct, and fast. That&#x27;s a database.</li><li>There are six main types, but most journeys start with tables and SQL.</li></ul>
+<nav class="pager"><span></span><a href="ep01.html">What Is Data? ›</a></nav></main>
+<footer class="foot">Data Engineering from Zero · free practice guides · all data is made up (emails use example.com)</footer>
+</body>
+</html>

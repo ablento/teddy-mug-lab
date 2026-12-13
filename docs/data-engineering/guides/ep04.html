@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is SQL? · Data Engineering from Zero</title>
+<meta name="description" content="What is SQL? Structured Query Language explained for absolute beginners, with four real queries on a coffee-shop database: SELECT and FROM, WHERE, ORDER BY with LIMIT, and COUNT. Plus why SELECT is always safe. Episode 4 of Data Engineering from Zero.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">☕ Teddy Mug <span>Lab</span></a>
+  <nav><a href="../index.html">Guides</a><a href="../playground.html">Playground</a><a href="../data/teddymug-datasets.zip">Download data</a></nav>
+</header>
+<main class="narrow">
+<p class="crumbs"><a href="../index.html">Guides</a> › Episode 4</p>
+<div class="guide-hero"><img src="../assets/subo.png" alt="Subo, the guide"><div><span class="badge">EPISODE 4 · WHAT IS SQL</span><h1>What Is SQL?</h1></div></div>
+<p class="lead">☕ <i>What if you could ask a database a question… and get the answer in one second?</i></p>
+<div class="card learn"><b>You'll learn:</b> what SQL is, how a query is built, and you&#x27;ll read your first four real queries.</div>
+<h2>The ideas, step by step</h2><div class="card">
+<div class="idea"><span class="dot">1</span><div><p class="cap">SQL = Structured Query Language</p><p>You can. You just ask in the database&#x27;s own language: SQL. It stands for Structured Query Language.</p>
+</div></div>
+<div class="idea"><span class="dot">2</span><div><p class="cap">Query = question</p><p>A query is a question. SQL reads almost like English, and it works in nearly every relational database on Earth.</p>
+</div></div>
+<div class="idea"><span class="dot">3</span><div><p class="cap">SELECT … FROM …</p><p>Query one. SELECT says which columns. FROM says which table. Show me every product name.</p>
+<div class="example"><div class="bar"><b>Try it</b><a class="try" href="../playground.html#sql=SELECT+name%0AFROM+products%3B&amp;run=1">▶ Run in playground</a></div><pre class="sql"><span class="k">SELECT</span> name
+<span class="k">FROM</span> products;</pre>
+<div class="scroll"><table><thead><tr><th>name</th></tr></thead><tbody><tr><td class="">Espresso</td></tr><tr><td class="">Americano</td></tr><tr><td class="">Latte</td></tr><tr><td class="">Cappuccino</td></tr><tr><td class="">…6 more</td></tr></tbody></table></div>
+</div>
+</div></div>
+<div class="idea"><span class="dot">4</span><div><p class="cap">WHERE = filter rows</p><p>Query two. WHERE filters rows. Only products that cost more than four dollars. Three come back.</p>
+<div class="example"><div class="bar"><b>Try it</b><a class="try" href="../playground.html#sql=SELECT+name%2C+price%0AFROM+products%0AWHERE+price+%3E+4%3B&amp;run=1">▶ Run in playground</a></div><pre class="sql"><span class="k">SELECT</span> name, price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> price &gt; 4;</pre>
+<div class="scroll"><table><thead><tr><th>name</th><th>price</th></tr></thead><tbody><tr><td class="">Latte</td><td class="">4.50</td></tr><tr><td class="">Cappuccino</td><td class="">4.25</td></tr><tr><td class="">Mocha</td><td class="">4.75</td></tr></tbody></table></div>
+</div>
+</div></div>
+<div class="idea"><span class="dot">5</span><div><p class="cap">ORDER BY + LIMIT</p><p>Query three. ORDER BY sorts, DESC means biggest first, and LIMIT keeps just the top three.</p>
+<div class="example"><div class="bar"><b>Try it</b><a class="try" href="../playground.html#sql=SELECT+name%2C+price%0AFROM+products%0AORDER+BY+price+DESC%0ALIMIT+3%3B&amp;run=1">▶ Run in playground</a></div><pre class="sql"><span class="k">SELECT</span> name, price
+<span class="k">FROM</span> products
+<span class="k">ORDER BY</span> price <span class="k">DESC</span>
+<span class="k">LIMIT</span> 3;</pre>
+<div class="scroll"><table><thead><tr><th>name</th><th>price</th></tr></thead><tbody><tr><td class="">Mocha</td><td class="">4.75</td></tr><tr><td class="">Latte</td><td class="">4.50</td></tr><tr><td class="">Cappuccino</td><td class="">4.25</td></tr></tbody></table></div>
+</div>
+</div></div>
+<div class="idea"><span class="dot">6</span><div><p class="cap">COUNT = how many</p><p>Query four. COUNT counts rows. How many orders has Teddy Mug taken? Three hundred thirty-three.</p>
+<div class="example"><div class="bar"><b>Try it</b><a class="try" href="../playground.html#sql=SELECT+COUNT%28%2A%29%0AFROM+orders%3B&amp;run=1">▶ Run in playground</a></div><pre class="sql"><span class="k">SELECT</span> <span class="k">COUNT</span>(*)
+<span class="k">FROM</span> orders;</pre>
+<div class="scroll"><table><thead><tr><th>count</th></tr></thead><tbody><tr><td class="">333</td></tr></tbody></table></div>
+</div>
+</div></div>
+<div class="idea"><span class="dot">7</span><div><p class="cap">Say WHAT, not HOW</p><p>Notice the pattern. You say what you want, not how to find it. The database figures out the fastest way.</p>
+</div></div>
+<div class="idea"><span class="dot">8</span><div><p class="cap">Style habits</p><p>A few habits. Keywords in capitals are a style, not a rule. End each query with a semicolon. And text goes in single quotes.</p>
+<div class="example"><div class="bar"><b>Try it</b><a class="try" href="../playground.html#sql=SELECT+name%0AFROM+products%0AWHERE+category+%3D+%27Tea%27%3B&amp;run=1">▶ Run in playground</a></div><pre class="sql"><span class="k">SELECT</span> name
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Tea&#x27;</span>;</pre>
+<div class="scroll"><table><thead><tr><th>name</th></tr></thead><tbody><tr><td class="">Green Tea</td></tr><tr><td class="">Chai Latte</td></tr></tbody></table></div>
+</div>
+</div></div>
+<div class="idea"><span class="dot">9</span><div><p class="cap">SELECT only reads</p><p>And relax: SELECT only reads. It never changes or deletes anything, so you can&#x27;t break the data by asking.</p>
+</div></div>
+</div>
+<div class="callout mistake"><h3>⚠️ Common mistake: &#x27;Tea&#x27; not &quot;Tea&quot;</h3><p>Common mistake: double quotes around text, like category equals &quot;Tea&quot; in double quotes. In SQL, text goes in single quotes.</p></div>
+<h2>Quick check</h2>
+<div class="callout check"><p><b>Quick check! Which part of a query picks the table?</b></p><ol class="options"><li>A. SELECT</li><li>B. FROM</li><li>C. WHERE</li></ol><details><summary>Show the answer</summary><p><b>B.</b> FROM picks the table. SELECT picks the columns, and WHERE filters the rows.</p></details></div>
+<h2>Your turn: practice challenges</h2><p class="muted">Each one opens in the playground with a <b>Check my answer</b> button. Real Postgres runs in your browser.</p>
+<div class="card challenge"><span class="n">1</span><p>Show the name of every product.</p><a class="try" href="../playground.html#c=ep04-1">Start ›</a></div>
+<div class="card challenge"><span class="n">2</span><p>Show the name and price of products that cost more than 4 dollars.</p><a class="try" href="../playground.html#c=ep04-2">Start ›</a></div>
+<div class="card challenge"><span class="n">3</span><p>Show the 3 most expensive products, most expensive first.</p><a class="try" href="../playground.html#c=ep04-3">Start ›</a></div>
+<h2>Remember</h2><ul class="recap"><li>SQL is the language for asking databases questions.</li><li>SELECT picks columns, FROM picks the table, WHERE filters, ORDER BY sorts.</li><li>You say what you want, and SELECT never changes data.</li></ul>
+<nav class="pager"><a href="ep03.html">‹ Spreadsheets vs Databases</a><a href="ep05.html">Meet the Teddy Mug Database ›</a></nav></main>
+<footer class="foot">Data Engineering from Zero · free practice guides · all data is made up (emails use example.com)</footer>
+</body>
+</html>

@@ -1,0 +1,372 @@
+[
+  {
+    "order_id": "WEB-501",
+    "placed_at": "2026-11-23T21:20:00Z",
+    "customer": {
+      "customer_id": 18,
+      "name": "Ryan Cooper",
+      "email": "ryan.cooper@example.com",
+      "city": "Kirkwood"
+    },
+    "items": [
+      {
+        "product": "Espresso",
+        "qty": 1,
+        "unit_price": 3.0
+      },
+      {
+        "product": "Cappuccino",
+        "qty": 1,
+        "unit_price": 4.25
+      },
+      {
+        "product": "Green Tea",
+        "qty": 1,
+        "unit_price": 2.75
+      }
+    ],
+    "promo_code": "TEDDY10"
+  },
+  {
+    "order_id": "WEB-502",
+    "placed_at": "2026-11-22T19:02:00Z",
+    "customer": {
+      "customer_id": 2,
+      "name": "Liam Carter",
+      "email": "liam.carter@example.net",
+      "city": "St. Charles"
+    },
+    "items": [
+      {
+        "product": "Cold Brew",
+        "qty": 1,
+        "unit_price": 3.75
+      },
+      {
+        "product": "Latte",
+        "qty": 2,
+        "unit_price": 4.5
+      },
+      {
+        "product": "Cappuccino",
+        "qty": 1,
+        "unit_price": 4.25
+      }
+    ],
+    "promo_code": null
+  },
+  {
+    "order_id": "WEB-503",
+    "placed_at": "2026-11-20T20:30:00Z",
+    "customer": {
+      "customer_id": 4,
+      "name": "Noah Kim",
+      "email": "noah.kim@example.net",
+      "city": "Kirkwood"
+    },
+    "items": [
+      {
+        "product": "Croissant",
+        "qty": 1,
+        "unit_price": 3.5
+      }
+    ],
+    "promo_code": null
+  },
+  {
+    "order_id": "WEB-504",
+    "placed_at": "2026-11-20T12:09:00Z",
+    "customer": {
+      "customer_id": 22,
+      "name": "Isaac Bell",
+      "email": "isaac.bell@example.com",
+      "city": "St. Louis"
+    },
+    "items": [
+      {
+        "product": "Cappuccino",
+        "qty": 2,
+        "unit_price": 4.25
+      },
+      {
+        "product": "Latte",
+        "qty": 1,
+        "unit_price": 4.5
+      },
+      {
+        "product": "Cold Brew",
+        "qty": 1,
+        "unit_price": 3.75
+      }
+    ],
+    "promo_code": null
+  },
+  {
+    "order_id": "WEB-505",
+    "placed_at": "2026-11-29T13:21:00Z",
+    "customer": {
+      "customer_id": 8,
+      "name": "Ethan Shah",
+      "email": "ethan.shah@example.com",
+      "city": "Kirkwood"
+    },
+    "items": [
+      {
+        "product": "Cold Brew",
+        "qty": 2,
+        "unit_price": 3.75
+      },
+      {
+        "product": "Americano",
+        "qty": 2,
+        "unit_price": 3.25
+      },
+      {
+        "product": "Croissant",
+        "qty": 1,
+        "unit_price": 3.5
+      }
+    ],
+    "promo_code": "TEDDY10"
+  },
+  {
+    "order_id": "WEB-506",
+    "placed_at": "2026-11-26T22:31:00Z",
+    "customer": {
+      "customer_id": 21,
+      "name": "Maya Reddy",
+      "email": "maya.reddy@example.net",
+      "city": "Florissant"
+    },
+    "items": [
+      {
+        "product": "Latte",
+        "qty": 2,
+        "unit_price": 4.5
+      }
+    ],
+    "promo_code": "TEDDY10"
+  },
+  {
+    "order_id": "WEB-507",
+    "placed_at": "2026-11-26T16:46:00Z",
+    "customer": {
+      "customer_id": 12,
+      "name": "Owen Foster",
+      "email": null,
+      "city": "St. Charles"
+    },
+    "items": [
+      {
+        "product": "Blueberry Muffin",
+        "qty": 2,
+        "unit_price": 3.1
+      },
+      {
+        "product": "Cold Brew",
+        "qty": 2,
+        "unit_price": 3.75
+      },
+      {
+        "product": "Cappuccino",
+        "qty": 1,
+        "unit_price": 4.25
+      }
+    ],
+    "promo_code": "TEDDY10"
+  },
+  {
+    "order_id": "WEB-508",
+    "placed_at": "2026-11-29T18:54:00Z",
+    "customer": {
+      "customer_id": 9,
+      "name": "Chloe Nguyen",
+      "email": "chloe.nguyen@example.org",
+      "city": "Chesterfield"
+    },
+    "items": [
+      {
+        "product": "Espresso",
+        "qty": 2,
+        "unit_price": 3.0
+      }
+    ],
+    "promo_code": null
+  },
+  {
+    "order_id": "WEB-509",
+    "placed_at": "2026-11-21T15:22:00Z",
+    "customer": {
+      "customer_id": 12,
+      "name": "Owen Foster",
+      "email": null,
+      "city": "St. Charles"
+    },
+    "items": [
+      {
+        "product": "Cold Brew",
+        "qty": 1,
+        "unit_price": 3.75
+      },
+      {
+        "product": "Cappuccino",
+        "qty": 1,
+        "unit_price": 4.25
+      },
+      {
+        "product": "Americano",
+        "qty": 1,
+        "unit_price": 3.25
+      }
+    ],
+    "promo_code": "TEDDY10"
+  },
+  {
+    "order_id": "WEB-510",
+    "placed_at": "2026-11-23T23:04:00Z",
+    "customer": {
+      "customer_id": 11,
+      "name": "Grace Lee",
+      "email": "grace.lee@example.com",
+      "city": "Florissant"
+    },
+    "items": [
+      {
+        "product": "Americano",
+        "qty": 1,
+        "unit_price": 3.25
+      },
+      {
+        "product": "Cold Brew",
+        "qty": 1,
+        "unit_price": 3.75
+      },
+      {
+        "product": "Chai Latte",
+        "qty": 1,
+        "unit_price": 4.0
+      }
+    ],
+    "promo_code": "TEDDY10"
+  },
+  {
+    "order_id": "WEB-511",
+    "placed_at": "2026-11-26T19:46:00Z",
+    "customer": {
+      "customer_id": 17,
+      "name": "Ella Diaz",
+      "email": "ella.diaz@example.net",
+      "city": "Chesterfield"
+    },
+    "items": [
+      {
+        "product": "Espresso",
+        "qty": 1,
+        "unit_price": 3.0
+      }
+    ],
+    "promo_code": "WELCOME5"
+  },
+  {
+    "order_id": "WEB-512",
+    "placed_at": "2026-11-26T13:53:00Z",
+    "customer": {
+      "customer_id": 11,
+      "name": "Grace Lee",
+      "email": "grace.lee@example.com",
+      "city": "Florissant"
+    },
+    "items": [
+      {
+        "product": "Chai Latte",
+        "qty": 1,
+        "unit_price": 4.0
+      },
+      {
+        "product": "Green Tea",
+        "qty": 2,
+        "unit_price": 2.75
+      }
+    ],
+    "promo_code": "WELCOME5"
+  },
+  {
+    "order_id": "WEB-513",
+    "placed_at": "2026-11-20T17:16:00Z",
+    "customer": {
+      "customer_id": 37,
+      "name": "Clara Evans",
+      "email": "clara.evans@example.org",
+      "city": "St. Charles"
+    },
+    "items": [
+      {
+        "product": "Cappuccino",
+        "qty": 1,
+        "unit_price": 4.25
+      },
+      {
+        "product": "Latte",
+        "qty": 1,
+        "unit_price": 4.5
+      },
+      {
+        "product": "Chai Latte",
+        "qty": 1,
+        "unit_price": 4.0
+      }
+    ],
+    "promo_code": null
+  },
+  {
+    "order_id": "WEB-514",
+    "placed_at": "2026-11-21T20:57:00Z",
+    "customer": {
+      "customer_id": 5,
+      "name": "Emma Brooks",
+      "email": null,
+      "city": "St. Louis"
+    },
+    "items": [
+      {
+        "product": "Latte",
+        "qty": 1,
+        "unit_price": 4.5
+      },
+      {
+        "product": "Green Tea",
+        "qty": 2,
+        "unit_price": 2.75
+      }
+    ],
+    "promo_code": null
+  },
+  {
+    "order_id": "WEB-515",
+    "placed_at": "2026-11-29T18:10:00Z",
+    "customer": {
+      "customer_id": 22,
+      "name": "Isaac Bell",
+      "email": "isaac.bell@example.com",
+      "city": "St. Louis"
+    },
+    "items": [
+      {
+        "product": "Croissant",
+        "qty": 1,
+        "unit_price": 3.5
+      },
+      {
+        "product": "Chai Latte",
+        "qty": 2,
+        "unit_price": 4.0
+      },
+      {
+        "product": "Espresso",
+        "qty": 1,
+        "unit_price": 3.0
+      }
+    ],
+    "promo_code": null
+  }
+]
