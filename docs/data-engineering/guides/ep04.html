@@ -59,7 +59,9 @@
 <div class="scroll"><table><thead><tr><th>name</th></tr></thead><tbody><tr><td class="">Green Tea</td></tr><tr><td class="">Chai Latte</td></tr></tbody></table></div>
 </div>
 </div></div>
-<div class="idea"><span class="dot">9</span><div><p class="cap">SELECT only reads</p><p>And relax: SELECT only reads. It never changes or deletes anything, so you can&#x27;t break the data by asking.</p>
+<div class="idea"><span class="dot">9</span><div><p class="cap">We use Postgres</p><p>One note: this series uses Postgres, a free and very popular database. Most SQL you&#x27;ll learn is standard, so it works almost everywhere. A few extras differ, and we&#x27;ll point them out.</p>
+</div></div>
+<div class="idea"><span class="dot">10</span><div><p class="cap">SELECT only reads</p><p>And relax: SELECT only reads. It never changes or deletes anything, so you can&#x27;t break the data by asking.</p>
 </div></div>
 </div>
 <div class="callout mistake"><h3>⚠️ Common mistake: &#x27;Tea&#x27; not &quot;Tea&quot;</h3><p>Common mistake: double quotes around text, like category equals &quot;Tea&quot; in double quotes. In SQL, text goes in single quotes.</p></div>
@@ -71,6 +73,6 @@
 <div class="card challenge"><span class="n">3</span><p>Show the 3 most expensive products, most expensive first.</p><a class="try" href="../playground.html#c=ep04-3">Start ›</a></div>
 <h2>Remember</h2><ul class="recap"><li>SQL is the language for asking databases questions.</li><li>SELECT picks columns, FROM picks the table, WHERE filters, ORDER BY sorts.</li><li>You say what you want, and SELECT never changes data.</li></ul>
 <nav class="pager"><a href="ep03.html">‹ Spreadsheets vs Databases</a><a href="ep05.html">Meet the Teddy Mug Database ›</a></nav></main>
-<footer class="foot">Data Engineering from Zero · free practice guides · all data is made up (emails use example.com)</footer>
+<footer class="foot"><p class="dbnote">🐘 Examples use <b>PostgreSQL</b>. Standard (ANSI) SQL like SELECT, WHERE, JOIN and GROUP BY works in almost every database; a few functions, such as ILIKE, to_char or the :: cast, are Postgres-specific and may be written differently elsewhere.</p><p>All data is made up (emails use example.com).</p><p class="copy">© 2026 Ablento. All rights reserved.</p></footer>
 </body>
 </html>

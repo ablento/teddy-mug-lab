@@ -29,10 +29,10 @@
 <div class="scroll"><table><thead><tr><th>customer_id</th><th>name</th><th>email</th><th>city</th></tr></thead><tbody><tr><td class="">1</td><td class="">Ava Thompson</td><td class="">ava.thompson@…</td><td class="">St. Louis</td></tr><tr><td class="">2</td><td class="">Liam Carter</td><td class="">liam.carter@…</td><td class="">St. Charles</td></tr><tr><td class="">3</td><td class="">Mia Patel</td><td class="">mia.patel@…</td><td class="">St. Louis</td></tr><tr><td class="">5</td><td class="">Emma Brooks</td><td class="null">NULL</td><td class="">St. Louis</td></tr></tbody></table></div>
 </div></div>
 <div class="idea"><span class="dot">3</span><div><p class="cap">5 missing emails</p><p>Surprise number one: five customers have no email. You&#x27;ll meet them again when we learn about NULL.</p>
-<div class="example"><div class="bar"><b>Try it</b><a class="try" href="../playground.html#sql=SELECT+COUNT%28%2A%29%2C%0A++COUNT%28email%29%0AFROM+customers%3B&amp;run=1">▶ Run in playground</a></div><pre class="sql"><span class="k">SELECT</span> <span class="k">COUNT</span>(*),
-  <span class="k">COUNT</span>(email)
+<div class="example"><div class="bar"><b>Try it</b><a class="try" href="../playground.html#sql=SELECT+COUNT%28%2A%29+AS+all_customers%2C%0A++COUNT%28email%29+AS+with_email%0AFROM+customers%3B&amp;run=1">▶ Run in playground</a></div><pre class="sql"><span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">AS</span> all_customers,
+  <span class="k">COUNT</span>(email) <span class="k">AS</span> with_email
 <span class="k">FROM</span> customers;</pre>
-<div class="scroll"><table><thead><tr><th>count_all</th><th>count_email</th></tr></thead><tbody><tr><td class="">40</td><td class="">35</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>all_customers</th><th>with_email</th></tr></thead><tbody><tr><td class="">40</td><td class="">35</td></tr></tbody></table></div>
 </div>
 </div></div>
 <div class="idea"><span class="dot">4</span><div><p class="cap">products (10 rows)</p><p>Table three: products. Ten items in three categories: coffee, tea, and bakery. Every price is different, so top three always has one answer.</p>
@@ -46,7 +46,7 @@
 <div class="idea"><span class="dot">7</span><div><p class="cap">3 never ordered</p><p>Surprise number two: three customers signed up but never ordered. Marco, Nina, and Lena. They&#x27;ll star in the LEFT JOIN episode.</p>
 <div class="scroll"><table><thead><tr><th>name</th><th>signup_date</th><th>orders</th></tr></thead><tbody><tr><td class="">Marco Bianchi</td><td class="">2026-11-26</td><td class="">0</td></tr><tr><td class="">Nina Ross</td><td class="">2026-11-27</td><td class="">0</td></tr><tr><td class="">Lena Fischer</td><td class="">2026-11-28</td><td class="">0</td></tr></tbody></table></div>
 </div></div>
-<div class="idea"><span class="dot">8</span><div><p class="cap">Revenue by shop</p><p>Surprise number three: the money. Downtown made eleven hundred one dollars seventy. Riverside, the new shop, seven seventy-three sixty.</p>
+<div class="idea"><span class="dot">8</span><div><p class="cap">Revenue by shop</p><p>Surprise number three: the money. Downtown made about eleven hundred dollars. Riverside, the new shop, made about seven hundred seventy-four.</p>
 <div class="scroll"><table><thead><tr><th>store</th><th>orders</th><th>revenue</th></tr></thead><tbody><tr><td class="">Downtown</td><td class="">188</td><td class="">1101.70</td></tr><tr><td class="">Riverside</td><td class="">145</td><td class="">773.60</td></tr></tbody></table></div>
 </div></div>
 <div class="idea"><span class="dot">9</span><div><p class="cap">Free playground</p><p>Want to explore? The practice guide has a free playground. Real SQL runs right in your browser. Nothing to install, nothing to break.</p>
@@ -61,6 +61,6 @@
 <div class="card challenge"><span class="n">3</span><p>Show the first 5 orders (lowest order_id first).</p><a class="try" href="../playground.html#c=ep05-3">Start ›</a></div>
 <h2>Remember</h2><ul class="recap"><li>Four tables: stores, customers, products, and orders.</li><li>Orders sit in the middle and point to the others by id.</li><li>Hidden stories: missing emails, customers who never ordered, and revenue per shop.</li></ul>
 <nav class="pager"><a href="ep04.html">‹ What Is SQL?</a><a href="ep06.html">What Does a Data Engineer Do? ›</a></nav></main>
-<footer class="foot">Data Engineering from Zero · free practice guides · all data is made up (emails use example.com)</footer>
+<footer class="foot"><p class="dbnote">🐘 Examples use <b>PostgreSQL</b>. Standard (ANSI) SQL like SELECT, WHERE, JOIN and GROUP BY works in almost every database; a few functions, such as ILIKE, to_char or the :: cast, are Postgres-specific and may be written differently elsewhere.</p><p>All data is made up (emails use example.com).</p><p class="copy">© 2026 Ablento. All rights reserved.</p></footer>
 </body>
 </html>

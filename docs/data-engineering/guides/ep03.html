@@ -34,11 +34,11 @@
 </div></div>
 <div class="idea"><span class="dot">7</span><div><p class="cap">Split, then link</p><p>A database splits things up. Customers once, products once, and orders that point to both with ids.</p>
 </div></div>
-<div class="idea"><span class="dot">8</span><div><p class="cap">Ask, don&#x27;t scroll</p><p>And instead of scrolling, you ask. How many customers come from each city? One query, instant answer.</p>
-<div class="example"><div class="bar"><b>Try it</b><a class="try" href="../playground.html#sql=SELECT+city%2C+COUNT%28%2A%29%0AFROM+customers%0AGROUP+BY+city%3B&amp;run=1">▶ Run in playground</a></div><pre class="sql"><span class="k">SELECT</span> city, <span class="k">COUNT</span>(*)
+<div class="idea"><span class="dot">8</span><div><p class="cap">Ask, don&#x27;t scroll</p><p>And instead of scrolling, you ask. How many customers live in St. Louis? One query, instant answer: ten.</p>
+<div class="example"><div class="bar"><b>Try it</b><a class="try" href="../playground.html#sql=SELECT+COUNT%28%2A%29%0AFROM+customers%0AWHERE+city+%3D+%27St.+Louis%27%3B&amp;run=1">▶ Run in playground</a></div><pre class="sql"><span class="k">SELECT</span> <span class="k">COUNT</span>(*)
 <span class="k">FROM</span> customers
-<span class="k">GROUP BY</span> city;</pre>
-<div class="scroll"><table><thead><tr><th>city</th><th>count</th></tr></thead><tbody><tr><td class="">St. Louis</td><td class="">10</td></tr><tr><td class="">St. Charles</td><td class="">10</td></tr><tr><td class="">Kirkwood</td><td class="">9</td></tr><tr><td class="">Florissant</td><td class="">6</td></tr><tr><td class="">Chesterfield</td><td class="">5</td></tr></tbody></table></div>
+<span class="k">WHERE</span> city = <span class="s">&#x27;St. Louis&#x27;</span>;</pre>
+<div class="scroll"><table><thead><tr><th>count</th></tr></thead><tbody><tr><td class="">10</td></tr></tbody></table></div>
 </div>
 </div></div>
 <div class="idea"><span class="dot">9</span><div><p class="cap">Look vs store + ask</p><p>Here&#x27;s the side by side. Spreadsheet: you look at data. Database: you store data safely, and ask it questions.</p>
@@ -54,6 +54,6 @@
 <div class="card challenge"><span class="n">1</span><p>How many customers live in each city? Show city and the count.</p><a class="try" href="../playground.html#c=ep03-1">Start ›</a></div>
 <h2>Remember</h2><ul class="recap"><li>Spreadsheets are great for small, personal, one-off work.</li><li>Repeated data, no rules, many editors, or big size? You&#x27;ve outgrown it.</li><li>Databases store once, enforce rules, and answer questions with SQL.</li></ul>
 <nav class="pager"><a href="ep02.html">‹ Tables, Rows and Columns</a><a href="ep04.html">What Is SQL? ›</a></nav></main>
-<footer class="foot">Data Engineering from Zero · free practice guides · all data is made up (emails use example.com)</footer>
+<footer class="foot"><p class="dbnote">🐘 Examples use <b>PostgreSQL</b>. Standard (ANSI) SQL like SELECT, WHERE, JOIN and GROUP BY works in almost every database; a few functions, such as ILIKE, to_char or the :: cast, are Postgres-specific and may be written differently elsewhere.</p><p>All data is made up (emails use example.com).</p><p class="copy">© 2026 Ablento. All rights reserved.</p></footer>
 </body>
 </html>

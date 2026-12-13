@@ -41,13 +41,14 @@ ORDER BY price DESC;</textarea>
     <div id="out" class="out"><p class="muted">Results appear here.</p></div>
   </section>
 
-  <aside class="schema card">
-    <h2>Tables</h2>
+  <aside class="schema card" aria-label="Schema explorer">
+    <div class="schema-head"><h2>🗂️ Schema explorer</h2><span id="schemaCount" class="pill"></span></div>
+    <p class="schema-tip">Tap a column to add it to your query. <b>Preview</b> shows the first rows.</p>
     <div id="schema" class="muted">Loading…</div>
   </aside>
 </main>
 
-<footer class="foot">Real PostgreSQL (PGlite) running entirely in your browser. Nothing is sent anywhere, and you can't break anything: press <b>Reset data</b> any time.</footer>
+<footer class="foot"><p>🐘 Real <b>PostgreSQL</b> (PGlite) running entirely in your browser. Nothing is sent anywhere, and you can't break anything: press <b>Reset data</b> any time.</p><p class="dbnote">Standard SQL works in almost every database; a few functions (ILIKE, to_char, ::) are Postgres-specific.</p><p class="copy">© 2026 Ablento. All rights reserved.</p></footer>
 
 <script type="module">
 import { PGlite } from "./vendor/pglite/index.js";
@@ -117,11 +118,57 @@ async function check() {
   fillPicker(current.id);
 }
 
+// Schema explorer: one card per table with row count, key badges (🔑 primary, 🔗 foreign → table), friendly types,
+// a Preview button and click-to-insert column names (user 2026-12-13: the old plain list didn't look good).
+const ICONS = { stores: "🏪", customers: "👤", products: "☕", orders: "🧾", delivery_raw: "🛵" };
+const NOTES = { delivery_raw: "Messy delivery-app file (Module 6)" };
+const ORDER = ["stores", "customers", "products", "orders"];
+const TYPE = (t) => ({ "character varying": "text", text: "text", numeric: "number", integer: "integer", bigint: "integer",
+  date: "date", boolean: "yes/no", "timestamp with time zone": "timestamp", "timestamp without time zone": "timestamp" }[t] || t);
+const OPEN = new Set(ORDER);
 async function loadSchema() {
-  const r = await db.query(`SELECT table_name, string_agg(column_name || ' <i>' || CASE data_type WHEN 'character varying' THEN 'text' WHEN 'numeric' THEN 'number' ELSE data_type END || '</i>', '<br>' ORDER BY ordinal_position) cols
-    FROM information_schema.columns WHERE table_schema = 'public' GROUP BY table_name ORDER BY table_name`);
-  $("schema").innerHTML = r.rows.map((x) => `<p><b>${esc(x.table_name)}</b><br><span>${x.cols}</span></p>`).join("") || "No tables.";
+  const cols = (await db.query(`SELECT table_name t, column_name c, data_type d FROM information_schema.columns
+    WHERE table_schema = 'public' ORDER BY table_name, ordinal_position`)).rows;
+  const keys = (await db.query(`SELECT kcu.table_name t, kcu.column_name c, tc.constraint_type k, ccu.table_name ref
+    FROM information_schema.table_constraints tc
+    JOIN information_schema.key_column_usage kcu ON kcu.constraint_name = tc.constraint_name AND kcu.table_schema = tc.table_schema
+    LEFT JOIN information_schema.constraint_column_usage ccu ON ccu.constraint_name = tc.constraint_name AND tc.constraint_type = 'FOREIGN KEY'
+    WHERE tc.table_schema = 'public' AND tc.constraint_type IN ('PRIMARY KEY', 'FOREIGN KEY')`)).rows;
+  const tables = [...new Set(cols.map((x) => x.t))].sort((a, b) => ((ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99)) || a.localeCompare(b));
+  const counts = {};
+  for (const t of tables) {
+    try { counts[t] = (await db.query(`SELECT COUNT(*)::int AS n FROM "${t}"`)).rows[0].n; } catch { counts[t] = "?"; }
+  }
+  $("schemaCount").textContent = `${tables.length} tables`;
+  $("schema").classList.remove("muted");
+  $("schema").innerHTML = tables.map((t) => {
+    const rows = cols.filter((x) => x.t === t).map((x) => {
+      const k = keys.filter((y) => y.t === t && y.c === x.c);
+      const pk = k.some((y) => y.k === "PRIMARY KEY");
+      const fk = k.find((y) => y.k === "FOREIGN KEY");
+      const badge = pk ? `<span class="key pk" title="Primary key: unique id of each row">🔑</span>`
+        : fk ? `<span class="key fk" title="Foreign key: points to ${esc(fk.ref)}">🔗</span>` : `<span class="key"></span>`;
+      return `<li><button class="col" data-col="${esc(x.c)}" title="Insert ${esc(x.c)}">${badge}<span class="cname">${esc(x.c)}</span>`
+        + `${fk ? `<span class="ref">→ ${esc(fk.ref)}</span>` : ""}<span class="ctype">${esc(TYPE(x.d))}</span></button></li>`;
+    }).join("");
+    return `<details class="tbl" ${OPEN.has(t) ? "open" : ""} data-t="${esc(t)}"><summary><span class="ticon">${ICONS[t] || "📋"}</span>`
+      + `<span class="tname">${esc(t)}</span><span class="tcount">${counts[t]} rows</span></summary>`
+      + (NOTES[t] ? `<p class="tnote">${esc(NOTES[t])}</p>` : "")
+      + `<ul>${rows}</ul><button class="preview" data-t="${esc(t)}">👀 Preview rows</button></details>`;
+  }).join("") || "No tables.";
 }
+$("schema").addEventListener("toggle", (e) => { const d = e.target; if (d.dataset?.t) d.open ? OPEN.add(d.dataset.t) : OPEN.delete(d.dataset.t); }, true);
+$("schema").addEventListener("click", (e) => {
+  const col = e.target.closest(".col");
+  if (col) {  // insert the column name at the cursor
+    const ta = $("sql"), c = col.dataset.col, at = ta.selectionStart ?? ta.value.length;
+    const pre = ta.value.slice(0, at), sep = pre && !/[\s(,]$/.test(pre) ? " " : "";
+    ta.setRangeText(sep + c, at, ta.selectionEnd ?? at, "end"); ta.focus();
+    return;
+  }
+  const p = e.target.closest(".preview");
+  if (p) { $("sql").value = `SELECT *\nFROM ${p.dataset.t}\nLIMIT 5;`; run(); }
+});
 
 function fillPicker(selected) {
   const sel = $("challenge");
