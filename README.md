@@ -3,13 +3,13 @@
 Free, hands-on practice labs for the **Ablento Tech** video series. Every lesson takes place at **Teddy Mug**,
 Daisy's coffee shop: real data, real tools, and challenges that check your answer. Nothing to install.
 
-**Site:** https://ablento.github.io/teddy-mug-lab/
+**Site:** https://learn.ablento.com/
 
 ## Series
 
 | Series | Guides + playground |
 |---|---|
-| Data Engineering from Zero | [`/data-engineering/`](https://ablento.github.io/teddy-mug-lab/data-engineering/) |
+| Data Engineering from Zero | [`/data-engineering/`](https://learn.ablento.com/data-engineering/) |
 
 New episodes' guides and labs are added here as their videos are published.
 
