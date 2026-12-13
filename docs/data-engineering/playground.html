@@ -18,7 +18,7 @@
       <label for="challenge">Challenge</label>
       <select id="challenge"><option value="">Free play (no challenge)</option></select>
     </div>
-    <p id="taskText" class="task-text">Write any SQL you like against Daisy's coffee-shop database. Try <code>SELECT * FROM products;</code></p>
+    <p id="taskText" class="task-text">Write any SQL you like against Vik's coffee-shop database. Try <code>SELECT * FROM products;</code></p>
     <p id="hintText" class="hint" hidden></p>
   </section>
 
@@ -194,7 +194,7 @@ function pick(id) {
   $("hintText").hidden = true;
   $("verdict").hidden = true;
   for (const b of ["check", "hint", "solution"]) $(b).hidden = !current;
-  $("taskText").innerHTML = current ? `<b>${esc(challenges[ep].title)}</b><br>${esc(current.task)}` : "Write any SQL you like against Daisy's coffee-shop database.";
+  $("taskText").innerHTML = current ? `<b>${esc(challenges[ep].title)}</b><br>${esc(current.task)}` : "Write any SQL you like against Vik's coffee-shop database.";
   if (current) $("sql").value = current.starter || "-- Your query here\n";
   if (current?.reset) resetDb();
 }

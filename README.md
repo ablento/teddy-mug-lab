@@ -1,7 +1,7 @@
 # ☕ Teddy Mug Lab
 
 Free, hands-on practice labs for the **Ablento Tech** video series. Every lesson takes place at **Teddy Mug**,
-Daisy's coffee shop: real data, real tools, and challenges that check your answer. Nothing to install.
+Vik's coffee shop: real data, real tools, and challenges that check your answer. Nothing to install.
 
 **Site:** https://learn.ablento.com/
 

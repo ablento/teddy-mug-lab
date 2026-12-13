@@ -1,12 +1,12 @@
 # Teddy Mug practice datasets
 
-Practice data for **Data Engineering from Zero**. Teddy Mug is Daisy's coffee shop, and these files are its data.
+Practice data for **Data Engineering from Zero**. Teddy Mug is Vik's coffee shop, and these files are its data.
 Everything is made up: the people are fake and every email uses the reserved `example.com/.org/.net` domains.
 `generate.py` builds the files with a fixed seed (42), so every run gives the same data.
 
 | File | Module | What's inside |
 | --- | --- | --- |
-| `02_spreadsheet_days.csv` | 1 | Daisy's 25-row giant spreadsheet from before Dot: customer details repeated on every row, a $45 latte typo (row 8), "st louis" typed differently (row 13) and a name in capitals (row 19) |
+| `02_spreadsheet_days.csv` | 1 | Vik's 25-row giant spreadsheet from before Dot: customer details repeated on every row, a $45 latte typo (row 8), "st louis" typed differently (row 13) and a name in capitals (row 19) |
 | `01_teddymug.sql` | 2–7 | The clean database. Run it in Postgres, PGlite or DuckDB |
 | `clean_csv/` | 1, 8 | The same four tables as CSV files |
 | `03_delivery_app_orders.csv` | 6 | 64 messy rows from a third shop's delivery app: mixed case and extra spaces, "Cafe Mocha" vs "café mocha", 3 date formats and time zones, `$` in some prices, blank emails, 3 missing quantities and 4 duplicate rows |
