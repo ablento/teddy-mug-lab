@@ -25,13 +25,13 @@
   :root:not([data-theme="light"]) {
     --bg: #2a201a; --bg2: #3e3128; --card: #372a22; --ink: #fdf6ee; --muted: #d6c3b1; --line: #58463a;
     --brand: #f0b98a; --accent: #f4a259; --teal: #4fd1bf; --sky: #7cc0ff; --good: #5fd38d; --bad: #ff8a73;
-    --code-bg: #1a130f; --shadow: 0 10px 30px rgba(0, 0, 0, 0.28); color-scheme: dark;
+    --code-bg: #211913; --shadow: 0 10px 30px rgba(0, 0, 0, 0.28); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #2a201a; --bg2: #3e3128; --card: #372a22; --ink: #fdf6ee; --muted: #d6c3b1; --line: #58463a;
   --brand: #f0b98a; --accent: #f4a259; --teal: #4fd1bf; --sky: #7cc0ff; --good: #5fd38d; --bad: #ff8a73;
-  --code-bg: #1a130f; --shadow: 0 10px 30px rgba(0, 0, 0, 0.28); color-scheme: dark;
+  --code-bg: #211913; --shadow: 0 10px 30px rgba(0, 0, 0, 0.28); color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -162,7 +162,7 @@ details[open] summary { margin-bottom: 6px; }
 .task { grid-area: task; } .editor { grid-area: editor; } .result { grid-area: result; } .schema { grid-area: schema; align-self: start; position: sticky; top: 76px; }
 .task .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .task label { font-weight: 800; }
-select { font: inherit; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); max-width: 100%; flex: 1; min-width: 0; }
+select { font: inherit; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); max-width: 100%; flex: 1; min-width: 0; }
 .task-text { margin: 12px 0 0; }
 .hint { background: var(--bg2); border-radius: 12px; padding: 8px 12px; }
 textarea {
