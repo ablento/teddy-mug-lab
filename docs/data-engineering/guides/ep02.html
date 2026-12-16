@@ -7,19 +7,23 @@
 <meta name="description" content="Tables, rows and columns explained with a real coffee-shop database: what a table is, why every column has one type, what a row is, why every table needs an id, and how tables point to each other. Episode 2 of Data Engineering from Zero.">
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/style.css">
+<meta name="theme-color" content="#6b3e26">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/site.js" defer></script>
 </head>
-<body>
+<body data-guide="ep02">
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="../index.html">☕ Teddy Mug <span>Lab</span></a>
   <nav><a href="../index.html">Guides</a><a href="../playground.html">Playground</a><a href="../data/teddymug-datasets.zip">Download data</a></nav>
 </header>
-<main class="narrow">
+<main class="narrow" id="main">
 <p class="crumbs"><a href="../index.html">Guides</a> › Episode 2</p>
 <div class="guide-hero"><img src="../assets/subo.png" alt="Subo, the guide"><div><span class="badge">EPISODE 2 · TABLES</span><h1>Tables, Rows and Columns</h1></div></div>
-<p class="lead">☕ <i>Vik&#x27;s shop has hundreds of orders now. So how does a computer keep them all so neat?</i></p>
-<div class="card learn"><b>You'll learn:</b> what tables, rows, columns, and ids are, and how tables point to each other.</div>
+<p class="lead">☕ <i>What if Vik wants to find one order out of hundreds, in a second? A messy list won&#x27;t do it. So how does a computer keep data so neat?</i></p>
+<div class="card learn"><b>You'll learn:</b> Tables, rows and columns explained with a real coffee-shop database: what a table is, why every column has one type, what a row is, why every table needs an id, and how tables point to each other.</div>
 <h2>The ideas, step by step</h2><div class="card">
-<div class="idea"><span class="dot">1</span><div><p class="cap">A table = a named grid</p><p>With tables. A table is a grid with a name. Here&#x27;s Teddy Mug&#x27;s table called products.</p>
+<div class="idea"><span class="dot">1</span><div><p class="cap">A table = a named grid</p><p>A table is a grid with a name. Here&#x27;s Teddy Mug&#x27;s table called products.</p>
 <div class="scroll"><table><thead><tr><th>product_id</th><th>name</th><th>category</th><th>price</th></tr></thead><tbody><tr><td class="">1</td><td class="">Espresso</td><td class="">Coffee</td><td class="">3.00</td></tr><tr><td class="">3</td><td class="">Latte</td><td class="">Coffee</td><td class="">4.50</td></tr><tr><td class="">7</td><td class="">Green Tea</td><td class="">Tea</td><td class="">2.75</td></tr><tr><td class="">10</td><td class="">Croissant</td><td class="">Bakery</td><td class="">3.50</td></tr></tbody></table></div>
 </div></div>
 <div class="idea"><span class="dot">2</span><div><p class="cap">Column = one kind of fact</p><p>Each column is one kind of fact, with a name: product id, name, category, and price.</p>
@@ -42,22 +46,17 @@
 <div class="idea"><span class="dot">8</span><div><p class="cap">Orders point with ids</p><p>Now the magic. The orders table doesn&#x27;t copy the drink&#x27;s name and price. It just stores product id ten.</p>
 <div class="scroll"><table><thead><tr><th>order_id</th><th>customer_id</th><th>product_id</th><th>quantity</th></tr></thead><tbody><tr><td class="">1</td><td class="">4</td><td class="">10</td><td class="">2</td></tr><tr><td class="">2</td><td class="">5</td><td class="">10</td><td class="">3</td></tr><tr><td class="">3</td><td class="">28</td><td class="">4</td><td class="">1</td></tr></tbody></table></div>
 </div></div>
-<div class="idea"><span class="dot">9</span><div><p class="cap">10 → Croissant</p><p>Product ten lives in the products table: a croissant, three fifty. So order one is two croissants.</p>
-<div class="example"><div class="bar"><b>Try it</b><a class="try" href="../playground.html#sql=SELECT+name%2C+price%0AFROM+products%0AWHERE+product_id+%3D+10%3B&amp;run=1">▶ Run in playground</a></div><pre class="sql"><span class="k">SELECT</span> name, price
-<span class="k">FROM</span> products
-<span class="k">WHERE</span> product_id = 10;</pre>
-<div class="scroll"><table><thead><tr><th>name</th><th>price</th></tr></thead><tbody><tr><td class="">Croissant</td><td class="">3.50</td></tr></tbody></table></div>
-</div>
+<div class="idea"><span class="dot">9</span><div><p class="cap">10 → Croissant</p><p>Watch. Order one points to product ten. Product ten lives in the products table: a croissant, three fifty. So order one is two croissants.</p>
 </div></div>
 <div class="idea"><span class="dot">10</span><div><p class="cap">Store once, point many</p><p>Like a recipe that says use ingredient ten, instead of writing it all out every time. Change the price once, and every order sees it.</p>
 </div></div>
 </div>
-<div class="callout mistake"><h3>⚠️ Common mistake: One cell = one fact</h3><p>Common mistake: putting two facts in one cell, like &#x27;Latte, 4.50&#x27;. One cell, one fact. Otherwise you can&#x27;t sort or add up the prices.</p></div>
+<div class="callout mistake"><h3>⚠️ Common mistake: One cell = one fact</h3><p>putting two facts in one cell, like latte, four fifty. Now try to add up the prices. You can&#x27;t: it&#x27;s just text. The fix? One cell, one fact. Name in one column, price in another, and the total just works.</p></div>
 <h2>Quick check</h2>
-<div class="callout check"><p><b>Quick check! In the orders table, what is one row?</b></p><ol class="options"><li>A. One customer</li><li>B. One sale</li><li>C. One product</li></ol><details><summary>Show the answer</summary><p><b>B.</b> One sale. Customers and products live in their own tables, and the order points to them by id.</p></details></div>
+<div class="callout check"><p><b>Quick check! In the orders table, what is one row?</b></p><ol class="options" data-answer="1"><li>A. One customer</li><li>B. One sale</li><li>C. One product</li></ol><details><summary>Show the answer</summary><p><b>B.</b> One sale. Customers and products live in their own tables, and the order points to them by id.</p></details></div>
 <h2>Your turn: practice challenges</h2><p class="muted">Each one opens in the playground with a <b>Check my answer</b> button. Real Postgres runs in your browser.</p>
-<div class="card challenge"><span class="n">1</span><p>Show every column of the products table.</p><a class="try" href="../playground.html#c=ep02-1">Start ›</a></div>
-<div class="card challenge"><span class="n">2</span><p>Show only the name and price of every product.</p><a class="try" href="../playground.html#c=ep02-2">Start ›</a></div>
+<div class="card challenge" data-id="ep02-1"><span class="n">1</span><p>Show every column of the products table.</p><a class="try" href="../playground.html#c=ep02-1">Start ›</a></div>
+<div class="card challenge" data-id="ep02-2"><span class="n">2</span><p>Show only the name and price of every product.</p><a class="try" href="../playground.html#c=ep02-2">Start ›</a></div>
 <h2>Remember</h2><ul class="recap"><li>A table is a named grid. Columns are kinds of facts, each with one type.</li><li>A row is one thing, and an id makes every row unique.</li><li>Tables point to each other with ids, so facts are stored only once.</li></ul>
 <nav class="pager"><a href="ep01.html">‹ What Is Data?</a><a href="ep03.html">Spreadsheets vs Databases ›</a></nav></main>
 <footer class="foot"><p class="dbnote">🐘 Examples use <b>PostgreSQL</b>. Standard (ANSI) SQL like SELECT, WHERE, JOIN and GROUP BY works in almost every database; a few functions, such as ILIKE, to_char or the :: cast, are Postgres-specific and may be written differently elsewhere.</p><p>All data is made up (emails use example.com).</p><p class="copy">© 2026 Ablento. All rights reserved.</p></footer>

@@ -7,17 +7,21 @@
 <meta name="description" content="Spreadsheet or database? When a spreadsheet is fine, the 4 signs you&#x27;ve outgrown it (repeated data, no rules, many editors, size), and how a database does it differently, shown with Vik&#x27;s real coffee-shop sheet. Episode 3 of Data Engineering from Zero.">
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/style.css">
+<meta name="theme-color" content="#6b3e26">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/site.js" defer></script>
 </head>
-<body>
+<body data-guide="ep03">
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="../index.html">☕ Teddy Mug <span>Lab</span></a>
   <nav><a href="../index.html">Guides</a><a href="../playground.html">Playground</a><a href="../data/teddymug-datasets.zip">Download data</a></nav>
 </header>
-<main class="narrow">
+<main class="narrow" id="main">
 <p class="crumbs"><a href="../index.html">Guides</a> › Episode 3</p>
 <div class="guide-hero"><img src="../assets/subo.png" alt="Subo, the guide"><div><span class="badge">EPISODE 3 · SPREADSHEET VS DB</span><h1>Spreadsheets vs Databases</h1></div></div>
-<p class="lead">☕ <i>Vik has a question. Spreadsheets have rows and columns too. So why does he need a database at all?</i></p>
-<div class="card learn"><b>You'll learn:</b> when a spreadsheet is perfectly fine, the four signs you&#x27;ve outgrown it, and what a database does differently.</div>
+<p class="lead">☕ <i>What if Vik asks: spreadsheets have rows and columns too, so why do I need a database? Fair question. So when is a spreadsheet enough, and when isn&#x27;t it?</i></p>
+<div class="card learn"><b>You'll learn:</b> Spreadsheet or database? When a spreadsheet is fine, the 4 signs you&#x27;ve outgrown it (repeated data, no rules, many editors, size), and how a database does it differently, shown with Vik&#x27;s real coffee-shop sheet.</div>
 <h2>The ideas, step by step</h2><div class="card">
 <div class="idea"><span class="dot">1</span><div><p class="cap">Spreadsheets are great for…</p><p>First, credit where it&#x27;s due. For a small list, a quick budget, or a one-time chart, a spreadsheet is great. Fast to start, easy to see.</p>
 </div></div>
@@ -47,11 +51,11 @@
 <div class="idea"><span class="dot">10</span><div><p class="cap">Better together</p><p>In real companies, they work together. Data lives in the database, and people pull small answers into spreadsheets for charts.</p>
 </div></div>
 </div>
-<div class="callout mistake"><h3>⚠️ Common mistake: Sheet ≠ safe storage</h3><p>Common mistake: using a spreadsheet as the only copy of important data. If it matters, it belongs in a database with backups.</p></div>
+<div class="callout mistake"><h3>⚠️ Common mistake: Sheet ≠ safe storage</h3><p>using a spreadsheet as the only copy of important data. Then the laptop dies, and every sale is gone. The fix? Keep it in a database, with a backup every night.</p></div>
 <h2>Quick check</h2>
-<div class="callout check"><p><b>Quick check! Three cashiers record sales at the same time, all day. Spreadsheet or database?</b></p><ol class="options"><li>A. Spreadsheet</li><li>B. Database</li><li>C. Either is fine</li></ol><details><summary>Show the answer</summary><p><b>B.</b> Database. Many people writing at once, every day, needs rules, safety, and no lost edits.</p></details></div>
+<div class="callout check"><p><b>Quick check! Three cashiers record sales at the same time, all day. Spreadsheet or database?</b></p><ol class="options" data-answer="1"><li>A. Spreadsheet</li><li>B. Database</li><li>C. Either is fine</li></ol><details><summary>Show the answer</summary><p><b>B.</b> Database. Many people writing at once, every day, needs rules, safety, and no lost edits.</p></details></div>
 <h2>Your turn: practice challenges</h2><p class="muted">Each one opens in the playground with a <b>Check my answer</b> button. Real Postgres runs in your browser.</p>
-<div class="card challenge"><span class="n">1</span><p>How many customers live in each city? Show city and the count.</p><a class="try" href="../playground.html#c=ep03-1">Start ›</a></div>
+<div class="card challenge" data-id="ep03-1"><span class="n">1</span><p>How many customers live in each city? Show city and the count.</p><a class="try" href="../playground.html#c=ep03-1">Start ›</a></div>
 <h2>Remember</h2><ul class="recap"><li>Spreadsheets are great for small, personal, one-off work.</li><li>Repeated data, no rules, many editors, or big size? You&#x27;ve outgrown it.</li><li>Databases store once, enforce rules, and answer questions with SQL.</li></ul>
 <nav class="pager"><a href="ep02.html">‹ Tables, Rows and Columns</a><a href="ep04.html">What Is SQL? ›</a></nav></main>
 <footer class="foot"><p class="dbnote">🐘 Examples use <b>PostgreSQL</b>. Standard (ANSI) SQL like SELECT, WHERE, JOIN and GROUP BY works in almost every database; a few functions, such as ILIKE, to_char or the :: cast, are Postgres-specific and may be written differently elsewhere.</p><p>All data is made up (emails use example.com).</p><p class="copy">© 2026 Ablento. All rights reserved.</p></footer>

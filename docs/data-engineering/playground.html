@@ -4,9 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQL Playground · Teddy Mug Lab</title>
+<meta name="description" content="Free SQL playground: real PostgreSQL running in your browser, with Vik's coffee-shop database and practice challenges that check your answer.">
+<link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#6b3e26">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="assets/site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#sql">Skip to the editor</a>
 <header class="top">
   <a class="brand" href="index.html">☕ Teddy Mug <span>Lab</span></a>
   <nav><a href="index.html">Guides</a><a href="playground.html" aria-current="page">Playground</a><a href="data/teddymug-datasets.zip">Download data</a></nav>
@@ -17,34 +23,51 @@
     <div class="row">
       <label for="challenge">Challenge</label>
       <select id="challenge"><option value="">Free play (no challenge)</option></select>
+      <span id="solved" class="pill" hidden></span>
     </div>
     <p id="taskText" class="task-text">Write any SQL you like against Vik's coffee-shop database. Try <code>SELECT * FROM products;</code></p>
     <p id="hintText" class="hint" hidden></p>
   </section>
 
   <section class="editor card">
-    <textarea id="sql" spellcheck="false" aria-label="SQL editor">SELECT name, price
+    <div class="editor-head">
+      <span class="dot-status" id="dot" aria-hidden="true"></span>
+      <span id="status" class="status" role="status">Starting Postgres in your browser…</span>
+      <select id="history" class="mini" aria-label="Query history" hidden><option value="">🕘 History</option></select>
+    </div>
+    <div class="code">
+      <pre class="gutter" id="gutter" aria-hidden="true">1</pre>
+      <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="SQL editor">SELECT name, price
 FROM products
 ORDER BY price DESC;</textarea>
+    </div>
     <div class="buttons">
-      <button id="run" class="primary" disabled>▶ Run <kbd>Ctrl/⌘ + Enter</kbd></button>
-      <button id="check" disabled hidden>✅ Check my answer</button>
+      <button id="run" class="primary" disabled><span class="spin" aria-hidden="true"></span><span class="label">▶ Run</span> <kbd class="desk">Ctrl/⌘ + Enter</kbd></button>
+      <button id="check" class="good" disabled hidden>✅ Check my answer</button>
       <button id="hint" hidden>💡 Hint</button>
       <button id="solution" hidden>👀 Solution</button>
-      <button id="reset" title="Reload the original data (after INSERT/UPDATE/DELETE)">↺ Reset data</button>
+      <span class="grow"></span>
+      <button id="clear" class="ghost" title="Empty the editor">✕ Clear</button>
+      <button id="reset" class="ghost" title="Reload the original data (after INSERT/UPDATE/DELETE)">↺ Reset data</button>
     </div>
-    <p id="status" class="status">Loading Postgres in your browser…</p>
+    <p class="tipline desk">Tip: select part of the query to run just that part.</p>
   </section>
 
-  <section class="result card">
+  <section class="result card" id="result" aria-live="polite">
     <div id="verdict" class="verdict" hidden></div>
-    <div id="out" class="out"><p class="muted">Results appear here.</p></div>
+    <div class="result-head" id="resultHead" hidden>
+      <span id="meta" class="pill"></span>
+      <span class="grow"></span>
+      <button id="copyCsv" class="mini">📋 Copy</button>
+      <button id="dlCsv" class="mini">⬇ CSV</button>
+    </div>
+    <div id="out" class="out"><div class="empty"><span>🧾</span><p>Results appear here.<br><span class="muted">Press <b>Run</b> to see your rows.</span></p></div></div>
   </section>
 
   <aside class="schema card" aria-label="Schema explorer">
     <div class="schema-head"><h2>🗂️ Schema explorer</h2><span id="schemaCount" class="pill"></span></div>
     <p class="schema-tip">Tap a column to add it to your query. <b>Preview</b> shows the first rows.</p>
-    <div id="schema" class="muted">Loading…</div>
+    <div id="schema"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
   </aside>
 </main>
 
@@ -55,7 +78,15 @@ import { PGlite } from "./vendor/pglite/index.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-let db, seed, challenges = {}, current = null;
+const store = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+};
+const toast = (m) => window.toast ? window.toast(m) : null;
+const copyText = (t, m) => window.copyText ? window.copyText(t, m) : navigator.clipboard.writeText(t);
+const say = (msg, state = "ready") => { $("status").textContent = msg; $("dot").dataset.state = state; };
+const fine = matchMedia("(pointer: fine)").matches;  // desktop: OK to move focus/selection; phones: don't pop the keyboard
+let db, seed, challenges = {}, current = null, last = null, busy = false;
 
 async function freshDb() {
   const d = new PGlite();
@@ -66,31 +97,133 @@ async function freshDb() {
 function fmt(v) {
   if (v === null || v === undefined) return "NULL";
   if (v instanceof Date) return v.toISOString().slice(0, 10);
+  if (typeof v === "object") return JSON.stringify(v);
   return String(v);
 }
+const isNum = (v) => typeof v === "number" || typeof v === "bigint" || (typeof v === "string" && /^-?\d+(\.\d+)?$/.test(v));
 
+// ---------- editor: line numbers, draft autosave ----------
+const ta = $("sql");
+function gutter() {
+  const n = ta.value.split("\n").length;
+  $("gutter").textContent = Array.from({ length: n }, (_, i) => i + 1).join("\n");
+  $("gutter").scrollTop = ta.scrollTop;
+}
+ta.addEventListener("scroll", () => { $("gutter").scrollTop = ta.scrollTop; });
+let saveT;
+ta.addEventListener("input", () => {
+  gutter();
+  clearTimeout(saveT);
+  saveT = setTimeout(() => store.set("draft:" + (current?.id || "free"), ta.value), 400);
+});
+
+// ---------- results ----------
 function table(res) {
   if (!res.fields || !res.fields.length) return `<p class="ok">✔ Done. ${res.affectedRows ?? 0} row(s) affected.</p>`;
-  const head = res.fields.map((f) => `<th>${esc(f.name)}</th>`).join("");
-  const body = res.rows.slice(0, 500).map((r) => `<tr>${r.map((v) => `<td class="${v === null ? "null" : ""}">${esc(fmt(v))}</td>`).join("")}</tr>`).join("");
-  const more = res.rows.length > 500 ? `<p class="muted">Showing 500 of ${res.rows.length} rows.</p>` : "";
-  return `<p class="muted">${res.rows.length} row(s)</p><div class="scroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${more}`;
+  if (!res.rows.length) return `<div class="empty"><span>🫙</span><p>No rows matched.<br><span class="muted">The query ran fine; nothing passed the filter. Check the WHERE condition.</span></p></div>`;
+  const num = res.fields.map((_, j) => res.rows.every((r) => r[j] === null || isNum(r[j])));
+  const head = res.fields.map((f, j) => `<th class="${num[j] ? "n" : ""}">${esc(f.name)}</th>`).join("");
+  const body = res.rows.slice(0, 500).map((r) => `<tr>${r.map((v, j) =>
+    `<td class="${v === null ? "null" : ""}${num[j] ? " n" : ""}">${esc(fmt(v))}</td>`).join("")}</tr>`).join("");
+  const more = res.rows.length > 500 ? `<p class="muted small">Showing the first 500 of ${res.rows.length} rows.</p>` : "";
+  return `<div class="scroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${more}`;
 }
 
+function csv(res) {
+  const cell = (v) => { const s = v === null ? "" : fmt(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  return [res.fields.map((f) => cell(f.name)).join(","), ...res.rows.map((r) => r.map(cell).join(","))].join("\n");
+}
+
+// Postgres errors, explained for beginners (the original message stays visible underneath).
+const HELP = [
+  [/column "([^"]+)" does not exist/, (m) => `There's no column called <code>${esc(m[1])}</code>. Check the spelling, or tap a column in the Schema explorer to insert it. Text values need single quotes: <code>'Latte'</code>, not <code>"Latte"</code>.`],
+  [/relation "([^"]+)" does not exist/, (m) => `There's no table called <code>${esc(m[1])}</code>. The tables are listed in the Schema explorer.`],
+  [/syntax error at end of input/, () => `The query stops too early: something is missing at the end (a value, a closing bracket or a quote).`],
+  [/syntax error at or near "([^"]*)"/, (m) => `Postgres got confused near <code>${esc(m[1])}</code>. Look for a missing comma or quote, or clauses in the wrong order: SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY … LIMIT.`],
+  [/must appear in the GROUP BY clause/, () => `Every column in SELECT must be in GROUP BY, or inside an aggregate such as COUNT, SUM or AVG.`],
+  [/is ambiguous/, () => `Two tables have a column with that name. Put the table name or alias in front, like <code>o.customer_id</code>.`],
+  [/invalid input syntax for type (\w+)/, (m) => `A value doesn't fit the type <b>${esc(m[1])}</b>, for example text where a number or date is expected.`],
+  [/division by zero/, () => `Dividing by zero isn't allowed. <code>NULLIF(x, 0)</code> turns a zero into NULL first.`],
+  [/aggregate functions are not allowed in WHERE/, () => `WHERE runs before grouping, so it can't use COUNT or SUM. Filter groups with HAVING instead.`],
+  [/duplicate key value violates unique constraint/, () => `That id already exists. Primary keys must be unique. Press <b>Reset data</b> to start over.`],
+  [/violates (not-null|foreign key|check) constraint/, (m) => `The table's rules refused this row (${esc(m[1])} constraint). That's the database protecting the data.`],
+];
+function explain(e, sql, offset) {
+  const help = HELP.find(([re]) => re.test(e.message));
+  let where = "";
+  if (e.position) {
+    const at = offset + Number(e.position) - 1;
+    where = ` <span class="pill">line ${sql.slice(0, at).split("\n").length}</span>`;
+    if (fine) {  // select the word Postgres stopped at, so it's easy to see
+      const end = (sql.slice(at).match(/^\S+/) || [""])[0].length;
+      ta.focus(); ta.setSelectionRange(at, at + Math.max(end, 1));
+    }
+  }
+  return `<div class="err"><p class="err-title">⚠️ ${help ? help[1](e.message.match(help[0])) : "Postgres couldn't run this query."}${where}</p>`
+    + `<p class="err-raw">${esc(e.message)}${e.hint ? `<br>Hint: ${esc(e.hint)}` : ""}</p></div>`;
+}
+
+function showResult(html, res, ms) {
+  $("out").innerHTML = html;
+  $("out").classList.remove("fade"); void $("out").offsetWidth; $("out").classList.add("fade");
+  const isTable = res && res.fields && res.fields.length;
+  $("resultHead").hidden = !res;
+  $("copyCsv").hidden = $("dlCsv").hidden = !(isTable && res.rows.length);
+  if (res) $("meta").textContent = isTable ? `${res.rows.length} row${res.rows.length === 1 ? "" : "s"} · ${ms} ms` : `${ms} ms`;
+  const r = $("result").getBoundingClientRect();
+  if (r.top > innerHeight - 80 || r.top < 0)
+    $("result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+
+function remember(sql) {
+  let h = [];
+  try { h = JSON.parse(store.get("history") || "[]"); } catch {}
+  h = [sql, ...h.filter((x) => x !== sql)].slice(0, 15);
+  store.set("history", JSON.stringify(h));
+  fillHistory(h);
+}
+function fillHistory(h) {
+  if (!h) try { h = JSON.parse(store.get("history") || "[]"); } catch { h = []; }
+  const sel = $("history");
+  sel.hidden = !h.length;
+  sel.innerHTML = `<option value="">🕘 History</option>` + h.map((q, i) =>
+    `<option value="${i}">${esc(q.replace(/\s+/g, " ").slice(0, 48))}${q.length > 48 ? "…" : ""}</option>`).join("");
+  sel._items = h;
+}
+$("history").onchange = (e) => {
+  const q = e.target._items?.[e.target.value];
+  if (q != null) { ta.value = q; ta.dispatchEvent(new Event("input")); toast("Query restored"); }
+  e.target.value = "";
+};
+
 async function run() {
+  if (busy || !db) return null;
   $("verdict").hidden = true;
-  const sql = $("sql").value;
+  const sel = ta.selectionStart !== ta.selectionEnd ? [ta.selectionStart, ta.selectionEnd] : null;
+  const sql = sel ? ta.value.slice(...sel) : ta.value;
+  if (!sql.trim()) { say("Type a query first.", "warn"); ta.focus(); return null; }
+  busy = true;
+  $("run").classList.add("busy"); $("run").querySelector(".label").textContent = "Running…"; $("run").disabled = true;
+  say("Running…", "busy");
+  const t0 = performance.now();
   try {
     const results = await db.exec(sql, { rowMode: "array" });
+    const ms = Math.max(1, Math.round(performance.now() - t0));
     const shown = [...results].reverse().find((r) => r.fields && r.fields.length) || results[results.length - 1];
-    $("out").innerHTML = shown ? table(shown) : `<p class="ok">✔ Done.</p>`;
-    $("status").textContent = "Ran " + results.length + " statement(s).";
-    loadSchema();
+    last = shown;
+    showResult(shown ? table(shown) : `<p class="ok">✔ Done.</p>`, shown || { fields: [] }, ms);
+    say(`${sel ? "Ran the selected text" : "Done"} · ${results.length} statement${results.length === 1 ? "" : "s"}`, "ready");
+    remember(sql.trim());
+    if (/\b(insert|update|delete|create|drop|alter)\b/i.test(sql)) loadSchema();
     return shown;
   } catch (e) {
-    $("out").innerHTML = `<p class="err">⚠️ ${esc(e.message)}</p>`;
-    $("status").textContent = "Error – read the message, fix, and run again.";
+    last = null;
+    showResult(explain(e, ta.value, sel ? sel[0] : 0), null, 0);
+    say("Error: read the tip, fix it and run again.", "error");
     return null;
+  } finally {
+    busy = false;
+    $("run").classList.remove("busy"); $("run").querySelector(".label").textContent = "▶ Run"; $("run").disabled = false;
   }
 }
 
@@ -104,6 +237,8 @@ function norm(res, ordered) {
   return rows.join("\n");
 }
 
+const ids = () => Object.entries(challenges).flatMap(([ep, l]) => l.items.map((_, i) => `${ep}-${i + 1}`));
+
 async function check() {
   if (!current) return;
   const mine = await run();
@@ -111,10 +246,19 @@ async function check() {
   const results = await ref.exec(current.solution, { rowMode: "array" });
   const want = [...results].reverse().find((r) => r.fields && r.fields.length);
   const ok = mine && norm(mine, current.ordered) === norm(want, current.ordered);
-  $("verdict").hidden = false;
-  $("verdict").className = "verdict " + (ok ? "good" : "bad");
-  $("verdict").innerHTML = ok ? "🎉 Correct! Nice work." : `Not quite yet. Expected ${want.rows.length} row(s)${current.ordered ? " in a specific order" : ""}. Check your filter and columns, or try the hint.`;
-  if (ok) try { localStorage.setItem("done:" + current.id, "1"); } catch {}
+  const v = $("verdict");
+  v.hidden = false;
+  v.className = "verdict " + (ok ? "good pop" : "bad");
+  if (ok) {
+    store.set("done:" + current.id, "1");
+    const all = ids(), next = all.slice(all.indexOf(current.id) + 1).find((id) => !store.get("done:" + id));
+    v.innerHTML = `🎉 Correct! Nice work.` + (next ? ` <button id="next" class="primary">Next challenge ›</button>` : ` That was the last one here. Great job!`);
+    if (next) $("next").onclick = () => { pick(next); fillPicker(next); history.replaceState(null, "", "#c=" + next); if (fine) ta.focus(); };
+  } else {
+    const got = mine?.rows?.length;
+    v.innerHTML = `Not quite yet. Expected <b>${want.rows.length}</b> row(s)${current.ordered ? " in a specific order" : ""}`
+      + (got != null ? `, yours has <b>${got}</b>` : "") + `. Check your filter and columns, or try the hint.`;
+  }
   fillPicker(current.id);
 }
 
@@ -140,7 +284,6 @@ async function loadSchema() {
     try { counts[t] = (await db.query(`SELECT COUNT(*)::int AS n FROM "${t}"`)).rows[0].n; } catch { counts[t] = "?"; }
   }
   $("schemaCount").textContent = `${tables.length} tables`;
-  $("schema").classList.remove("muted");
   $("schema").innerHTML = tables.map((t) => {
     const rows = cols.filter((x) => x.t === t).map((x) => {
       const k = keys.filter((y) => y.t === t && y.c === x.c);
@@ -161,31 +304,36 @@ $("schema").addEventListener("toggle", (e) => { const d = e.target; if (d.datase
 $("schema").addEventListener("click", (e) => {
   const col = e.target.closest(".col");
   if (col) {  // insert the column name at the cursor
-    const ta = $("sql"), c = col.dataset.col, at = ta.selectionStart ?? ta.value.length;
-    const pre = ta.value.slice(0, at), sep = pre && !/[\s(,]$/.test(pre) ? " " : "";
-    ta.setRangeText(sep + c, at, ta.selectionEnd ?? at, "end"); ta.focus();
+    const c = col.dataset.col, at = ta.selectionStart ?? ta.value.length;
+    const pre = ta.value.slice(0, at), sep = pre && !/[\s(,.]$/.test(pre) ? " " : "";
+    ta.setRangeText(sep + c, at, ta.selectionEnd ?? at, "end");
+    if (fine) ta.focus();
+    ta.dispatchEvent(new Event("input"));
+    col.classList.add("flash"); setTimeout(() => col.classList.remove("flash"), 400);
+    toast(`Added ${c}`);
     return;
   }
   const p = e.target.closest(".preview");
-  if (p) { $("sql").value = `SELECT *\nFROM ${p.dataset.t}\nLIMIT 5;`; run(); }
+  if (p) { ta.value = `SELECT *\nFROM ${p.dataset.t}\nLIMIT 5;`; gutter(); run(); }
 });
 
 function fillPicker(selected) {
   const sel = $("challenge");
   sel.innerHTML = `<option value="">Free play (no challenge)</option>`;
+  let done = 0, total = 0;
   for (const [ep, list] of Object.entries(challenges)) {
     const g = document.createElement("optgroup");
     g.label = list.title;
     list.items.forEach((c, i) => {
-      const id = `${ep}-${i + 1}`;
-      let done = false;
-      try { done = localStorage.getItem("done:" + id) === "1"; } catch {}
-      const o = new Option(`${done ? "✅ " : ""}${list.short} · ${i + 1}. ${c.task.slice(0, 60)}${c.task.length > 60 ? "…" : ""}`, id);
-      g.appendChild(o);
+      const id = `${ep}-${i + 1}`, ok = store.get("done:" + id) === "1";
+      total++; done += ok;
+      g.appendChild(new Option(`${ok ? "✅ " : ""}${list.short} · ${i + 1}. ${c.task.slice(0, 60)}${c.task.length > 60 ? "…" : ""}`, id));
     });
     sel.appendChild(g);
   }
   if (selected) sel.value = selected;
+  $("solved").hidden = !total;
+  $("solved").textContent = `${done}/${total} solved`;
 }
 
 function pick(id) {
@@ -195,29 +343,51 @@ function pick(id) {
   $("verdict").hidden = true;
   for (const b of ["check", "hint", "solution"]) $(b).hidden = !current;
   $("taskText").innerHTML = current ? `<b>${esc(challenges[ep].title)}</b><br>${esc(current.task)}` : "Write any SQL you like against Vik's coffee-shop database.";
-  if (current) $("sql").value = current.starter || "-- Your query here\n";
+  if (current) ta.value = store.get("draft:" + current.id) || current.starter || "-- Your query here\n";
+  gutter();
   if (current?.reset) resetDb();
 }
 
 async function resetDb() {
-  $("status").textContent = "Resetting data…";
+  say("Resetting data…", "busy");
   db = await freshDb();
-  $("status").textContent = "Fresh data loaded.";
+  say("Fresh data loaded.", "ready");
+  toast("↺ Original data restored");
   loadSchema();
+}
+
+function download() {
+  if (!last?.fields?.length) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv(last)], { type: "text/csv" }));
+  a.download = "teddy-mug-result.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 $("run").onclick = run;
 $("check").onclick = check;
 $("reset").onclick = resetDb;
+$("clear").onclick = () => { ta.value = ""; ta.dispatchEvent(new Event("input")); ta.focus(); };
+$("copyCsv").onclick = () => last && copyText(csv(last), "Rows copied (paste into a spreadsheet)");
+$("dlCsv").onclick = download;
 $("hint").onclick = () => { $("hintText").hidden = false; $("hintText").textContent = "💡 " + (current?.hint || "No hint for this one."); };
-$("solution").onclick = () => { if (current) $("sql").value = current.solution; };
+$("solution").onclick = () => {
+  if (!current) return;
+  if (ta.value.trim() && ta.value !== current.solution) remember(ta.value.trim());  // the learner's own try stays in History
+  ta.value = current.solution; gutter();
+  toast("Solution loaded · your try is in History");
+};
 $("challenge").onchange = (e) => { pick(e.target.value); history.replaceState(null, "", e.target.value ? "#c=" + e.target.value : "#"); };
-$("sql").addEventListener("keydown", (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); }
-  if (e.key === "Tab") { e.preventDefault(); const t = e.target, s = t.selectionStart; t.setRangeText("  ", s, t.selectionEnd, "end"); }
+ta.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); e.shiftKey && current ? check() : run(); }
+  if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); ta.setRangeText("  ", ta.selectionStart, ta.selectionEnd, "end"); }
 });
 
 (async () => {
+  gutter();
+  fillHistory();
+  say("Starting Postgres in your browser…", "busy");
   try {
     [seed, challenges] = await Promise.all([
       Promise.all(["data/teddymug.sql", "data/delivery_raw.sql"].map((u) => fetch(u).then((r) => r.text()))).then((t) => t.join("\n")),
@@ -227,13 +397,14 @@ $("sql").addEventListener("keydown", (e) => {
     fillPicker();
     const h = new URLSearchParams(location.hash.slice(1));
     if (h.get("c")) { pick(h.get("c")); fillPicker(h.get("c")); }
-    else if (h.get("sql")) $("sql").value = h.get("sql");
+    else if (h.get("sql")) { ta.value = h.get("sql"); gutter(); }
+    else if (store.get("draft:free")) { ta.value = store.get("draft:free"); gutter(); }
     $("run").disabled = false; $("check").disabled = false;
-    $("status").textContent = "Ready. Postgres is running in your browser.";
+    say("Ready · real Postgres is running in your browser", "ready");
     loadSchema();
     if (h.get("sql") || h.get("run")) run();
   } catch (e) {
-    $("status").textContent = "Couldn't start the database: " + e.message;
+    say("Couldn't start the database: " + e.message + " · try reloading the page", "error");
   }
 })();
 </script>

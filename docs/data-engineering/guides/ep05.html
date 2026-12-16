@@ -7,17 +7,21 @@
 <meta name="description" content="A tour of the Teddy Mug practice database used in every lesson: the stores, customers, products and orders tables, how they connect with ids, and the hidden stories in the data (missing emails, customers who never ordered, revenue by shop). Free browser playground linked below. Episode 5 of Data Eng">
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/style.css">
+<meta name="theme-color" content="#6b3e26">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/site.js" defer></script>
 </head>
-<body>
+<body data-guide="ep05">
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="../index.html">☕ Teddy Mug <span>Lab</span></a>
   <nav><a href="../index.html">Guides</a><a href="../playground.html">Playground</a><a href="../data/teddymug-datasets.zip">Download data</a></nav>
 </header>
-<main class="narrow">
+<main class="narrow" id="main">
 <p class="crumbs"><a href="../index.html">Guides</a> › Episode 5</p>
 <div class="guide-hero"><img src="../assets/subo.png" alt="Subo, the guide"><div><span class="badge">EPISODE 5 · OUR DATABASE</span><h1>Meet the Teddy Mug Database</h1></div></div>
-<p class="lead">☕ <i>Every lesson in this series uses one real database: Teddy Mug&#x27;s. Let me give you the tour, so nothing surprises you later.</i></p>
-<div class="card learn"><b>You'll learn:</b> the four tables, what&#x27;s inside each one, how they connect, and the surprises hidden in the data.</div>
+<p class="lead">☕ <i>What if you could practice on real coffee shop data, not toy examples? Every lesson here uses one database: Teddy Mug&#x27;s. So what&#x27;s inside it?</i></p>
+<div class="card learn"><b>You'll learn:</b> A tour of the Teddy Mug practice database used in every lesson: the stores, customers, products and orders tables, how they connect with ids, and the hidden stories in the data (missing emails, customers who never ordered, revenue by shop). Free browser playground linked below.</div>
 <h2>The ideas, step by step</h2><div class="card">
 <div class="idea"><span class="dot">1</span><div><p class="cap">stores (2 rows)</p><p>Table one: stores. Just two rows. Downtown in St. Louis, open since January, and Riverside in St. Charles, open since September.</p>
 <div class="example"><div class="bar"><b>Try it</b><a class="try" href="../playground.html#sql=SELECT+%2A%0AFROM+stores%3B&amp;run=1">▶ Run in playground</a></div><pre class="sql"><span class="k">SELECT</span> *
@@ -52,13 +56,13 @@
 <div class="idea"><span class="dot">9</span><div><p class="cap">Free playground</p><p>Want to explore? The practice guide has a free playground. Real SQL runs right in your browser. Nothing to install, nothing to break.</p>
 </div></div>
 </div>
-<div class="callout mistake"><h3>⚠️ Common mistake: Check the column names</h3><p>Common mistake: guessing column names. Look at the table first. It&#x27;s customer underscore id, not customer id with a space.</p></div>
+<div class="callout mistake"><h3>⚠️ Common mistake: Check the column names</h3><p>guessing column names. Type customer ID with a space, and SQL stops: column customer does not exist. The fix? Look at the table first. It&#x27;s customer underscore ID.</p></div>
 <h2>Quick check</h2>
-<div class="callout check"><p><b>Quick check! Where would you find the price of a latte?</b></p><ol class="options"><li>A. orders</li><li>B. products</li><li>C. stores</li></ol><details><summary>Show the answer</summary><p><b>B.</b> Products. Orders only store the product id, and point to products for the name and price.</p></details></div>
+<div class="callout check"><p><b>Quick check! Where would you find the price of a latte?</b></p><ol class="options" data-answer="1"><li>A. orders</li><li>B. products</li><li>C. stores</li></ol><details><summary>Show the answer</summary><p><b>B.</b> Products. Orders only store the product id, and point to products for the name and price.</p></details></div>
 <h2>Your turn: practice challenges</h2><p class="muted">Each one opens in the playground with a <b>Check my answer</b> button. Real Postgres runs in your browser.</p>
-<div class="card challenge"><span class="n">1</span><p>Show both Teddy Mug stores with every column.</p><a class="try" href="../playground.html#c=ep05-1">Start ›</a></div>
-<div class="card challenge"><span class="n">2</span><p>How many orders are there in total?</p><a class="try" href="../playground.html#c=ep05-2">Start ›</a></div>
-<div class="card challenge"><span class="n">3</span><p>Show the first 5 orders (lowest order_id first).</p><a class="try" href="../playground.html#c=ep05-3">Start ›</a></div>
+<div class="card challenge" data-id="ep05-1"><span class="n">1</span><p>Show both Teddy Mug stores with every column.</p><a class="try" href="../playground.html#c=ep05-1">Start ›</a></div>
+<div class="card challenge" data-id="ep05-2"><span class="n">2</span><p>How many orders are there in total?</p><a class="try" href="../playground.html#c=ep05-2">Start ›</a></div>
+<div class="card challenge" data-id="ep05-3"><span class="n">3</span><p>Show the first 5 orders (lowest order_id first).</p><a class="try" href="../playground.html#c=ep05-3">Start ›</a></div>
 <h2>Remember</h2><ul class="recap"><li>Four tables: stores, customers, products, and orders.</li><li>Orders sit in the middle and point to the others by id.</li><li>Hidden stories: missing emails, customers who never ordered, and revenue per shop.</li></ul>
 <nav class="pager"><a href="ep04.html">‹ What Is SQL?</a><a href="ep06.html">What Does a Data Engineer Do? ›</a></nav></main>
 <footer class="foot"><p class="dbnote">🐘 Examples use <b>PostgreSQL</b>. Standard (ANSI) SQL like SELECT, WHERE, JOIN and GROUP BY works in almost every database; a few functions, such as ILIKE, to_char or the :: cast, are Postgres-specific and may be written differently elsewhere.</p><p>All data is made up (emails use example.com).</p><p class="copy">© 2026 Ablento. All rights reserved.</p></footer>
