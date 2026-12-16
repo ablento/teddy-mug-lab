@@ -89,7 +89,7 @@
   const total = document.querySelectorAll("a.ep[data-guide]").length;
   const seen = document.querySelectorAll("a.ep.seen").length;
   const prog = document.querySelector(".progress");
-  if (prog && total) {
+  if (prog && total && seen) {  // hidden until the first guide is opened ("0 of 79" looked discouraging)
     prog.hidden = false;
     prog.querySelector("b").textContent = `${seen} of ${total}`;
     prog.querySelector(".bar i").style.width = `${Math.round((100 * seen) / total)}%`;
