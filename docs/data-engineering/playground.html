@@ -6,10 +6,10 @@
 <title>SQL Playground · Teddy Mug Lab</title>
 <meta name="description" content="Free SQL playground: real PostgreSQL running in your browser, with Vik's coffee-shop database and practice challenges that check your answer.">
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=27d088fb">
+<link rel="stylesheet" href="assets/style.css?v=ad2219b1">
 <meta name="theme-color" content="#6b3e26">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="assets/site.js?v=27d088fb" defer></script>
+<script src="assets/site.js?v=ad2219b1" defer></script>
 </head>
 <body class="wide">
 <a class="skip" href="#sql">Skip to the editor</a>
@@ -34,6 +34,8 @@
       <span class="dot-status" id="dot" aria-hidden="true"></span>
       <span id="status" class="status" role="status">Starting Postgres in your browser…</span>
       <select id="history" class="mini" aria-label="Query history" hidden><option value="">🕘 History</option></select>
+      <button id="clear" class="mini ghost" title="Empty the editor">✕ Clear</button>
+      <button id="reset" class="mini ghost" title="Reload the original data (after INSERT/UPDATE/DELETE)">↺ Reset data</button>
     </div>
     <div class="code">
       <pre class="gutter" id="gutter" aria-hidden="true">1</pre>
@@ -46,9 +48,6 @@ ORDER BY price DESC;</textarea>
       <button id="check" class="good" disabled hidden>✅ Check my answer</button>
       <button id="hint" hidden>💡 Hint</button>
       <button id="solution" hidden>👀 Solution</button>
-      <span class="grow"></span>
-      <button id="clear" class="ghost" title="Empty the editor">✕ Clear</button>
-      <button id="reset" class="ghost" title="Reload the original data (after INSERT/UPDATE/DELETE)">↺ Reset data</button>
     </div>
     <p class="tipline desk">Tip: select part of the query to run just that part.</p>
   </section>
@@ -267,7 +266,7 @@ async function check() {
 const ICONS = { stores: "🏪", customers: "👤", products: "☕", orders: "🧾", delivery_raw: "🛵" };
 const NOTES = { delivery_raw: "Messy delivery-app file (Module 6)" };
 const ORDER = ["stores", "customers", "products", "orders"];
-const TYPE = (t) => ({ "character varying": "text", text: "text", numeric: "number", integer: "integer", bigint: "integer",
+const TYPE = (t) => ({ "character varying": "text", text: "text", numeric: "number", integer: "int", bigint: "int",
   date: "date", boolean: "yes/no", "timestamp with time zone": "timestamp", "timestamp without time zone": "timestamp" }[t] || t);
 const OPEN = new Set(ORDER);
 async function loadSchema() {

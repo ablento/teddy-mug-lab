@@ -225,9 +225,9 @@ button:disabled { opacity: .5; cursor: wait; }
 .col { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 9px; cursor: pointer; font-size: .86rem; }
 .col:hover, .col:focus-visible { background: var(--bg2); outline: none; }
 .key { width: 18px; flex: none; text-align: center; font-size: .8rem; }
-.cname { font-family: "JetBrains Mono", monospace; color: var(--ink); white-space: nowrap; }
-.ref { font-size: .72rem; color: var(--teal); white-space: nowrap; }
-.ctype { margin-left: auto; font-size: .7rem; font-weight: 800; color: var(--muted); background: var(--bg2); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+.cname { font-family: "JetBrains Mono", monospace; color: var(--ink); white-space: nowrap; flex: none; }  /* never cut a column name */
+.ref { font-size: .72rem; color: var(--teal); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; }
+.ctype { flex: none; margin-left: auto; font-size: .7rem; font-weight: 800; color: var(--muted); background: var(--bg2); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
 .preview { display: block; width: calc(100% - 20px); margin: 4px 10px 10px; padding: 6px 10px; font-size: .82rem; border-width: 1px; }
 
 /* ---------- 2026-12-16 UX pass: states, feedback, accessibility ---------- */
@@ -269,7 +269,7 @@ a, button, .btn, .ep, .try { transition: background .15s, border-color .15s, col
 .progress .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--teal)); border-radius: inherit; transition: width .6s ease; }
 
 /* playground: editor */
-.editor-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; min-height: 30px; }
+.editor-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; min-height: 30px; }
 .editor-head .status { margin: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dot-status { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
 .dot-status[data-state="ready"] { background: var(--good); box-shadow: 0 0 0 4px color-mix(in srgb, var(--good) 20%, transparent); }
@@ -286,7 +286,9 @@ a, button, .btn, .ep, .try { transition: background .15s, border-color .15s, col
 .code textarea:focus { border: 0; }
 .mini { padding: 5px 12px; font-size: .82rem; border-width: 1px; flex: none; max-width: 190px; }
 select.mini { border-radius: 999px; background: var(--card); }
-button.good { background: var(--good); color: #fff; border-color: var(--good); }
+button.good { background: var(--good); color: #0f2e1c; border-color: var(--good); }  /* dark text: white on light green failed contrast */
+:root:not([data-theme="dark"]) button.good { color: #fff; background: #23804a; border-color: #23804a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) button.good { color: #0f2e1c; background: var(--good); border-color: var(--good); } }
 button.ghost { background: transparent; border-color: transparent; color: var(--muted); }
 button.ghost:hover:not(:disabled) { color: var(--ink); background: var(--bg2); border-color: var(--bg2); }
 .spin { display: none; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
@@ -348,3 +350,10 @@ th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; }
   .challenge .try { grid-column: 2; justify-self: start; }
   .guide-hero img { width: 64px; }
 }
+
+/* Button hierarchy (2026-12-16): Run + Check are the main actions; Hint/Solution secondary; Clear/Reset quiet. */
+.buttons { align-items: center; }
+#hint, #solution { padding: 6px 13px; font-size: .88rem; border-width: 1px; }
+.buttons .ghost { padding: 6px 10px; font-size: .88rem; }
+#run kbd { font-size: .68em; }
+.task-text code { white-space: nowrap; }  /* keep a short query on one line */
