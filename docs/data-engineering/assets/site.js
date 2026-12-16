@@ -77,6 +77,31 @@
     list.before(hint);
   });
 
+  // Guides: "On this page" menu from the h2 headings; CSS shows it beside the text on wide screens only.
+  const art = document.querySelector("main.guide article");
+  const heads = art ? [...art.querySelectorAll("h2")] : [];
+  if (heads.length >= 3) {
+    const toc = document.createElement("nav");
+    toc.className = "toc";
+    toc.setAttribute("aria-label", "On this page");
+    toc.innerHTML = "<p>On this page</p><ol></ol>";
+    heads.forEach((h, i) => {
+      h.id = h.id || "s" + (i + 1) + "-" + h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent.replace(/:.*/, "");
+      const li = document.createElement("li");
+      li.appendChild(a);
+      toc.querySelector("ol").appendChild(li);
+    });
+    art.after(toc);
+    const links = [...toc.querySelectorAll("a")];
+    const spy = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.hash === "#" + e.target.id));
+    }), { rootMargin: "-20% 0px -70% 0px" });
+    heads.forEach((h) => spy.observe(h));
+  }
+
   // Progress: a guide you opened gets a ✓ on the guide list; finished challenges show on their cards.
   const guide = document.body.dataset.guide;
   if (guide) store.set("seen:" + guide, "1");

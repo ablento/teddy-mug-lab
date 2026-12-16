@@ -6,19 +6,19 @@
 <title>SQL Playground · Teddy Mug Lab</title>
 <meta name="description" content="Free SQL playground: real PostgreSQL running in your browser, with Vik's coffee-shop database and practice challenges that check your answer.">
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=ded11841">
+<link rel="stylesheet" href="assets/style.css?v=27d088fb">
 <meta name="theme-color" content="#6b3e26">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="assets/site.js?v=ded11841" defer></script>
+<script src="assets/site.js?v=27d088fb" defer></script>
 </head>
-<body>
+<body class="wide">
 <a class="skip" href="#sql">Skip to the editor</a>
 <header class="top">
   <a class="brand" href="index.html">☕ Teddy Mug <span>Lab</span></a>
   <nav><a href="index.html">Guides</a><a href="playground.html" aria-current="page">Playground</a><a href="data/teddymug-datasets.zip">Download data</a></nav>
 </header>
 
-<main class="play">
+<main class="play" id="main">
   <section class="task card" id="taskCard">
     <div class="row">
       <label for="challenge">Challenge</label>
@@ -291,7 +291,7 @@ async function loadSchema() {
       const fk = k.find((y) => y.k === "FOREIGN KEY");
       const badge = pk ? `<span class="key pk" title="Primary key: unique id of each row">🔑</span>`
         : fk ? `<span class="key fk" title="Foreign key: points to ${esc(fk.ref)}">🔗</span>` : `<span class="key"></span>`;
-      return `<li><button class="col" data-col="${esc(x.c)}" title="Insert ${esc(x.c)}">${badge}<span class="cname">${esc(x.c)}</span>`
+      return `<li><button class="col" data-col="${esc(x.c)}" aria-label="Insert ${esc(x.c)}">${badge}<span class="cname">${esc(x.c)}</span>`
         + `${fk ? `<span class="ref">→ ${esc(fk.ref)}</span>` : ""}<span class="ctype">${esc(TYPE(x.d))}</span></button></li>`;
     }).join("");
     return `<details class="tbl" ${OPEN.has(t) ? "open" : ""} data-t="${esc(t)}"><summary><span class="ticon">${ICONS[t] || "📋"}</span>`
