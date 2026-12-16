@@ -178,7 +178,6 @@ body.wide .top { padding-left: max(24px, calc((100% - 1680px) / 2 + 24px)); padd
   .play { grid-template-columns: 290px minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "schema task result" "schema editor result"; grid-template-rows: auto 1fr; }
   .result { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow: auto; }
   .out .scroll { max-height: calc(100vh - 230px); }
-  textarea { min-height: 300px; }
 }
 .task, .editor, .result { align-self: start; }  /* cards fit their content instead of stretching to the schema column */  /* long SQL or wide tables scroll inside their card, never widen the page */
 .task { grid-area: task; } .editor { grid-area: editor; } .result { grid-area: result; } .schema { grid-area: schema; align-self: start; position: sticky; top: 76px; }
@@ -357,3 +356,8 @@ th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; }
 .buttons .ghost { padding: 6px 10px; font-size: .88rem; }
 #run kbd { font-size: .68em; }
 .task-text code { white-space: nowrap; }  /* keep a short query on one line */
+.code textarea { min-height: 300px; resize: vertical; }   /* ~12 lines; grows with the query (playground.html fit()) */
+@media (max-width: 860px) { .code textarea { min-height: 200px; } }   /* phones: ~8 lines, results stay close */
+@media (min-width: 1360px) { .code textarea { min-height: 390px; } }   /* ~16 lines on big screens: fills the space under the editor */
+.gutter { box-sizing: border-box; }
+.code { align-items: flex-start; }

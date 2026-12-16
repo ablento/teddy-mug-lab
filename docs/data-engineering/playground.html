@@ -6,10 +6,10 @@
 <title>SQL Playground · Teddy Mug Lab</title>
 <meta name="description" content="Free SQL playground: real PostgreSQL running in your browser, with Vik's coffee-shop database and practice challenges that check your answer.">
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=ad2219b1">
+<link rel="stylesheet" href="assets/style.css?v=4fbb618a">
 <meta name="theme-color" content="#6b3e26">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="assets/site.js?v=ad2219b1" defer></script>
+<script src="assets/site.js?v=4fbb618a" defer></script>
 </head>
 <body class="wide">
 <a class="skip" href="#sql">Skip to the editor</a>
@@ -103,12 +103,21 @@ const isNum = (v) => typeof v === "number" || typeof v === "bigint" || (typeof v
 
 // ---------- editor: line numbers, draft autosave ----------
 const ta = $("sql");
+function fit() {  // grow with the query (CSS sets the minimum; max ~60% of the screen, then it scrolls)
+  $("gutter").style.height = "0px";  // else the box keeps the old height and the editor never shrinks
+  ta.style.height = "auto";
+  ta.style.height = Math.min(ta.scrollHeight + 2, Math.round(innerHeight * 0.6)) + "px";
+  $("gutter").style.height = ta.style.height;  // line numbers never grow the box; they scroll with the text
+}
 function gutter() {
+  fit();
   const n = ta.value.split("\n").length;
   $("gutter").textContent = Array.from({ length: n }, (_, i) => i + 1).join("\n");
   $("gutter").scrollTop = ta.scrollTop;
 }
 ta.addEventListener("scroll", () => { $("gutter").scrollTop = ta.scrollTop; });
+addEventListener("resize", fit);
+new ResizeObserver(() => { $("gutter").style.height = ta.offsetHeight + "px"; }).observe(ta);  // drag-to-resize too
 let saveT;
 ta.addEventListener("input", () => {
   gutter();
